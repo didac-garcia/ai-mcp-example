@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "expenses": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["dist/index.js"]
+    }
+  }
+}

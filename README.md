@@ -1,0 +1,156 @@
+# Servidor MCP de gastos personales
+
+Servidor MCP de ejemplo, escrito en TypeScript, para aprender qué es el **Model Context Protocol** y cómo funciona. Permite que una IA (Claude Desktop, Cursor o Claude Code) consulte y registre gastos personales guardados en un fichero JSON local.
+
+## 1. Qué es un MCP
+
+Un modelo de lenguaje solo sabe lo que aprendió al entrenarse y lo que le escribes en el chat: no puede ver tus datos ni hacer nada en tus sistemas. **MCP** es un protocolo estándar que conecta la IA con programas que sí pueden hacerlo.
+
+- **Cliente**: la aplicación de IA (Claude Desktop, Cursor, Claude Code). Arranca el servidor y habla con él.
+- **Servidor**: un programa pequeño, como este, que ofrece capacidades al cliente. Aquí se comunican por **stdio**: el cliente lanza el proceso y se intercambian mensajes JSON-RPC por la entrada y la salida estándar.
+- **Tools**: acciones que **el modelo decide usar**. El modelo lee el nombre, la descripción y el esquema de entrada de cada tool y decide cuándo llamarla y con qué argumentos. Este servidor ofrece cuatro.
+- **Resources**: datos de solo lectura identificados por una URI (como un fichero). Los adjunta **el usuario o la aplicación**, no el modelo. Este servidor no ofrece ninguno, pero es la otra pieza básica del protocolo.
+
+| Tool | Qué hace |
+|---|---|
+| `list_expenses` | Lista gastos, con filtros opcionales por rango de fechas (`from`, `to`) y categoría (`category`). |
+| `summary_by_category` | Total por categoría en un rango de fechas; por defecto, el mes en curso. |
+| `add_expense` | Registra un gasto (`amount` en euros, `category`, `description`, `date` opcional: por defecto, hoy). |
+| `delete_expense` | Borra un gasto por su `id`. |
+
+Las categorías son `food`, `transport`, `leisure`, `home`, `health` y `other`. El vocabulario del dominio está en [CONTEXT.md](CONTEXT.md).
+
+## 2. Instalación y compilación
+
+Necesitas **Node.js 26 o superior**.
+
+```powershell
+git clone <url-del-repositorio>
+cd ai-mcp-example
+npm install
+npm run build
+```
+
+Al arrancar por primera vez, el servidor crea `data/expenses.json` con unos 25 gastos de ejemplo de los últimos meses, con fechas relativas al día de hoy. Ese fichero no se versiona.
+
+| Script | Para qué sirve |
+|---|---|
+| `npm run build` | Compila `src/` a `dist/`. |
+| `npm start` | Arranca el servidor (se queda esperando mensajes por stdio; no hace nada visible). |
+| `npm test` | Ejecuta los tests con Vitest. No tocan `data/expenses.json`. |
+| `npm run seed` | Regenera los datos de ejemplo. Útil para dejarlo todo como estaba después de una demo. |
+| `npm run inspector` | Abre el servidor en el MCP Inspector. |
+
+Para usar otro fichero de datos, define la variable de entorno `EXPENSES_DATA_PATH` con su ruta.
+
+## 3. Probarlo con el Inspector
+
+El [MCP Inspector](https://github.com/modelcontextprotocol/inspector) es un cliente MCP de depuración: muestra las tools tal como las ve el modelo y los mensajes en crudo.
+
+```powershell
+npm run inspector
+```
+
+Se abre una página en el navegador. Pulsa **Connect** y, en la pestaña **Tools**:
+
+1. **List Tools**: verás las cuatro tools con su descripción y su esquema JSON. Es exactamente lo que lee el modelo para decidir qué hacer.
+2. Elige `summary_by_category` y pulsa **Run Tool** sin argumentos: devuelve el resumen del mes en curso.
+3. Prueba `add_expense` con un importe negativo: la respuesta llega con `isError: true` y un mensaje que explica el problema. El servidor no se cae; el modelo lee el error y puede corregirse.
+
+## 4. Conectarlo a un cliente
+
+Todos los clientes hacen lo mismo: ejecutan `node <repo>\dist\index.js`. Compila (`npm run build`) antes de conectar.
+
+### Claude Code
+
+El repositorio ya incluye [.mcp.json](.mcp.json) con el servidor configurado para este proyecto. Abre Claude Code **desde la raíz del repositorio** (la ruta `dist/index.js` es relativa a esa carpeta) y acepta el servidor cuando te lo pregunte. Compruébalo con `/mcp`.
+
+Es equivalente a ejecutar, desde la raíz del repositorio:
+
+```powershell
+claude mcp add --transport stdio --scope project expenses -- node dist/index.js
+```
+
+Para tenerlo disponible en todos tus proyectos, usa `--scope user` y una ruta absoluta:
+
+```powershell
+claude mcp add --transport stdio --scope user expenses -- node C:\Users\tu-usuario\repos\ai-mcp-example\dist\index.js
+```
+
+### Cursor
+
+El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${workspaceFolder}` para no depender de dónde esté clonado. Abre la carpeta del repositorio en Cursor y activa el servidor `expenses` en **Settings → MCP**.
+
+### Claude Desktop
+
+Claude Desktop no lee la configuración del proyecto, así que necesita una ruta absoluta. Abre **Settings → Developer → Edit Config**, que abre `%APPDATA%\Claude\claude_desktop_config.json`, y añade:
+
+```json
+{
+  "mcpServers": {
+    "expenses": {
+      "command": "node",
+      "args": ["C:\\Users\\tu-usuario\\repos\\ai-mcp-example\\dist\\index.js"]
+    }
+  }
+}
+```
+
+En JSON la barra invertida es un carácter especial, así que cada `\` de la ruta se escribe `\\`. Cierra Claude Desktop del todo (también desde el icono de la bandeja del sistema) y vuelve a abrirlo.
+
+> **Si usas fnm, nvm-windows u otro gestor de versiones de Node**, puede que Claude Desktop y Cursor no encuentren `node`, porque no arrancan desde tu terminal. En ese caso pon en `command` la ruta absoluta de `node.exe` (también con `\\`).
+
+## 5. Demo: antes y después de conectar el MCP
+
+Haz estas preguntas **primero sin el servidor conectado** y después con él:
+
+1. «¿En qué gasté más este mes?»
+2. «Añade la comida de hoy, 12 €, y dime cuánto llevo en comida este mes.»
+3. «Enséñame los gastos de transporte de los últimos dos meses.»
+4. «Borra el gasto de la donación.»
+
+**Sin MCP**, la IA solo puede decir que no tiene acceso a tus gastos, o inventarse una respuesta.
+
+**Con MCP**, fíjate en que:
+
+- La IA elige sola la tool adecuada a partir de su descripción, y en la pregunta 2 encadena dos (`add_expense` y después `summary_by_category`).
+- Traduce lenguaje natural a argumentos: «comida» pasa a `category: "food"`; «los últimos dos meses», a fechas concretas.
+- En la pregunta 4 primero busca el `id` con `list_expenses`. Además, `delete_expense` está marcada como destructiva (`destructiveHint`), y los clientes pueden usar esa marca para pedir confirmación antes de ejecutarla.
+- Los datos cambian de verdad: abre `data/expenses.json` para comprobarlo. Al terminar, `npm run seed` lo deja como estaba.
+
+## 6. Ejercicio: añadir una tool nueva
+
+Vamos a añadir `top_expenses`, que devuelve los N gastos más altos de un rango de fechas.
+
+1. **Lógica de dominio.** En [src/domain.ts](src/domain.ts), añade una función pura que reciba los gastos, el rango y N, y devuelva los N gastos de mayor importe. No debe saber nada de MCP ni de ficheros.
+2. **Test.** En [test/domain.test.ts](test/domain.test.ts), prueba la función: orden, límite N y rango vacío. Ejecuta `npm test`.
+3. **Registrar la tool.** En [src/server.ts](src/server.ts), dentro de `createServer`, llama a `server.registerTool` copiando la estructura de `list_expenses`:
+   - **Nombre**: en minúsculas y con `_`. La especificación solo admite letras ASCII, dígitos, `_`, `-` y `.` (nada de `ñ` ni tildes).
+   - **`description`**: escrita para el modelo. Di qué hace, qué devuelve y cuándo usarla. Es lo que más influye en que el modelo la use bien.
+   - **`inputSchema`**: con zod, con `.describe()` en cada parámetro (por ejemplo, `limit: z.int().min(1).max(20).default(5)`).
+   - **`outputSchema`** y **`annotations`** (`readOnlyHint: true`, porque solo lee).
+   - **Handler**: lee los gastos con `repository.getAll()`, llama a tu función y devuelve `success({ ... })`, con importes en euros (`toExpenseOutput`).
+4. **Probar.** `npm run build` y `npm run inspector`: la tool nueva debe aparecer en la lista. Llámala con argumentos válidos y con otros que no lo sean.
+5. **Usarla.** Reinicia el cliente (o reconecta el servidor desde `/mcp` en Claude Code) y pregunta: «¿Cuáles han sido mis 3 gastos más caros este mes?».
+
+## Estructura del código
+
+```
+src/
+  index.ts        Punto de entrada: crea los datos de ejemplo si faltan y conecta el transporte stdio
+  server.ts       Definición de las tools MCP (nombres, descripciones, esquemas y handlers)
+  domain.ts       Modelo de datos y lógica pura: filtros, resumen, fechas y dinero
+  repository.ts   Acceso al fichero JSON, con escritura atómica
+  sample-data.ts  Datos de ejemplo
+  seed.ts         Script de `npm run seed`
+  config.ts       Ruta del fichero de datos
+test/             Tests de dominio, repositorio y servidor
+```
+
+Decisiones de diseño que conviene conocer:
+
+- **stdout está reservado para el protocolo.** Con stdio, cualquier `console.log` corrompería los mensajes JSON-RPC; los logs van a stderr con `console.error`.
+- **Los importes se guardan en céntimos enteros** para que las sumas sean exactas; las tools trabajan en euros. Ver [docs/adr/0001-importes-en-centimos-enteros.md](docs/adr/0001-importes-en-centimos-enteros.md).
+- **«Hoy» y «mes en curso» usan la hora local** del ordenador donde corre el servidor.
+- **Escritura atómica**: se escribe un fichero temporal y se renombra, así un corte nunca deja el JSON a medias.
+- **Limitación conocida**: cada cliente arranca su propio proceso. Si dos clientes escriben a la vez, el último puede sobrescribir el cambio del otro. Para un ejemplo didáctico no compensa añadir bloqueos entre procesos.
