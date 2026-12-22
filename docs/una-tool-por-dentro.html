@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Una tool MCP por dentro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Mismo estilo que aprende-mcp/lessons/0001-que-es-mcp.html */
+:root { color-scheme: dark; --bg: #0a2540; --deep: #071b30; --ink: #fff; --sky: #8fd3ff; --pink: #ff5c8a; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; overflow-x: clip; }
+section, header, footer { padding: clamp(28px, 4vw, 60px) max(5vw, 16px); }
+section > *, header > *, footer > * { max-width: 1140px; margin-inline: auto; }
+h1, h2 { font-weight: 300; line-height: 1.08; margin-block: 0 16px; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5vw, 52px); }
+h2 { font-size: clamp(28px, 4vw, 40px); }
+p { margin-block: 0 14px; }
+header > p > span, section > p > span { display: block; max-width: 68ch; }
+a { color: var(--sky); }
+.sky { background: var(--sky); color: var(--bg); }
+.deep { background: var(--deep); }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); align-items: start; }
+.source { margin-block: 24px 0; font-size: 14px; opacity: .85; }
+svg { display: block; width: 100%; height: auto; }
+button { font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 6px; min-height: 44px; padding: 8px 16px; cursor: pointer; }
+button:hover { background: #ffffff1a; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.modes [aria-pressed=true] { background: #fff; color: var(--bg); font-weight: 600; }
+.steps { list-style: none; padding: 0; margin: 0 0 14px; }
+.steps button { width: 100%; text-align: left; border: 0; line-height: 1.4; }
+.steps [aria-current] { background: var(--sky); color: var(--bg); }
+figure { margin: 20px 0 0; }
+figcaption { font-size: 14px; opacity: .85; margin-bottom: 6px; }
+pre { margin: 0; padding: 14px 16px; background: var(--deep); border-radius: 6px; font: 14px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid #0a254055; }
+#map .off { opacity: .3; }
+#map .on { stroke: var(--pink); stroke-width: 4; }
+@media (max-width: 680px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  th, td { padding-right: 10px; font-size: 15px; }
+}
+@media print { body, section, header, footer { background: #fff; color: #000; } a { color: #000; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Una tool MCP por dentro</h1>
+  <p><span>Un servidor MCP es como una API: ofrece un conjunto de operaciones, las <b>tools</b>. La diferencia es que quien lee la documentación y decide a cuál llamar es <b>el modelo</b>.</span></p>
+  <p><span>Cada tool tiene tres piezas: una <b>descripción</b>, un <b>contrato</b> y una <b>implementación</b>.</span></p>
+  <div class="modes">
+    <button data-mode="define" aria-pressed="true">Qué defines</button>
+    <button data-mode="call" aria-pressed="false">Una llamada</button>
+    <button data-mode="error" aria-pressed="false">¿Y si el dato es incorrecto?</button>
+  </div>
+  <div class="split">
+    <svg id="map" viewBox="0 0 480 430" role="img" aria-label="El modelo habla con la aplicación de IA, y la aplicación con el servidor. Cada tool del servidor tiene una descripción y un contrato, que son su parte pública, y una implementación, que el modelo no ve y es la única que accede a los gastos.">
+      <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+      <rect x="220" y="20" width="240" height="290" rx="10" fill="#071b30" stroke="#8fd3ff" stroke-width="2"/>
+      <g stroke="#8fd3ff" stroke-width="2" opacity=".5"><path d="M80 80V135M140 165H235M340 195V230M340 290V350"/></g>
+      <path d="M220 212H460" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>
+      <g text-anchor="middle" fill="#0a2540" font-size="17" font-weight="600">
+        <text id="tool" x="340" y="46" fill="#fff" font-size="15" font-family="ui-monospace, Consolas, monospace"></text>
+        <rect x="20" y="20" width="120" height="60" rx="8" fill="#fff"/><text x="80" y="47">Modelo</text><text x="80" y="67" font-size="12.5" font-weight="400">Claude, GPT…</text>
+        <rect x="20" y="135" width="120" height="60" rx="8" fill="#fff"/><text x="80" y="162">Aplicación</text><text x="80" y="182" font-size="12" font-weight="400">Claude Code, Cursor</text>
+        <g id="p-description"><rect x="235" y="60" width="210" height="60" rx="8" fill="#8fd3ff"/><text x="340" y="87">Descripción</text><text x="340" y="107" font-size="12.5" font-weight="400">qué hace y cuándo usarla</text></g>
+        <g id="p-contract"><rect x="235" y="135" width="210" height="60" rx="8" fill="#8fd3ff"/><text x="340" y="162">Contrato</text><text x="340" y="182" font-size="12.5" font-weight="400">qué acepta y qué devuelve</text></g>
+        <g id="p-code"><rect x="235" y="230" width="210" height="60" rx="8" fill="#fff"/><text x="340" y="257">Implementación</text><text id="codeNote" x="340" y="277" font-size="12.5" font-weight="400"></text></g>
+        <g id="p-data"><path d="M275 362v40c0 16 130 16 130 0v-40" fill="#8fd3ff"/><ellipse cx="340" cy="362" rx="65" ry="12" fill="#c7e9ff"/><text x="340" y="398">Tus gastos</text></g>
+      </g>
+      <g id="flows" fill="none" stroke="#ff5c8a" stroke-width="5"></g>
+      <g font-size="16" fill="#fff"><text id="say1" x="20" y="345"></text><text id="say2" x="20" y="368"></text></g>
+    </svg>
+    <div>
+      <ol class="steps" id="steps"></ol>
+      <button id="next"></button>
+      <figure aria-live="polite"><figcaption id="codeTitle"></figcaption><pre id="code"></pre></figure>
+    </div>
+  </div>
+</header>
+
+<section class="sky">
+  <h2>Como una API, pero la lee un modelo</h2>
+  <table>
+    <thead><tr><td></td><th scope="col">API web</th><th scope="col">Servidor MCP</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Qué ofrece</th><td>Endpoints</td><td>Tools</td></tr>
+      <tr><th scope="row">Quién lee la documentación</th><td>Una persona, mientras programa</td><td>El modelo, mientras conversa contigo</td></tr>
+      <tr><th scope="row">Quién decide a qué llamar</th><td>El código que esa persona escribió</td><td>El modelo, según lo que le pidas</td></tr>
+      <tr><th scope="row">Contrato</th><td>Por ejemplo, OpenAPI</td><td>JSON Schema</td></tr>
+      <tr><th scope="row">Implementación</th><td>Tu código</td><td>Tu código, que puede llamar a una API que ya tengas</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="deep">
+  <h2>La descripción importa tanto como el código</h2>
+  <p><span>Con una descripción como «Procesa gastos», el modelo no sabría cuándo usar la tool, aunque el código fuera perfecto. Di qué hace, qué devuelve y para qué preguntas sirve.</span></p>
+  <p><span>Puedes ver las tres piezas juntas en el <a href="https://github.com/didac-garcia/ai-mcp-example/blob/main/src/tools/summary-by-category.ts">código de <code>summary_by_category</code></a>.</span></p>
+  <p class="source">¿Aún no tienes claro qué es MCP? Empieza por <a href="aprende-mcp/lessons/0001-que-es-mcp.html">la lección introductoria</a>. En la documentación oficial, la aplicación se llama <i>host</i>, y <i>cliente</i> es la parte de ella que habla con cada servidor.</p>
+</section>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const TO_MODEL = "M80 135V84", FROM_MODEL = "M80 80V131", CALL = "M140 165H231";
+  // Por paso: texto, flechas, piezas resaltadas y atenuadas, frase del diagrama y código
+  const modes = {
+    define: { tool: "summary_by_category", note: "suma por categoría", steps: [
+      { text: "1. Descripción: explica al modelo qué hace la tool y cuándo le conviene usarla.",
+        flows: ["M235 90H188V150H144", TO_MODEL], on: "description", say: ["El modelo la lee", "para elegir"],
+        title: "Descripción real, abreviada",
+        code: `"Returns the total spent in each category
+within an inclusive date range […]
+Use it for questions such as
+'what did I spend the most on this month?'."` },
+      { text: "2. Contrato: qué parámetros acepta y qué devuelve. El modelo lee los parámetros para saber cómo llamarla.",
+        flows: ["M235 165H144", TO_MODEL], on: "contract", say: ["El modelo lo lee", "para saber llamarla"],
+        title: "Contrato, resumido",
+        code: `Acepta
+  from?       fecha (YYYY-MM-DD)
+  to?         fecha (YYYY-MM-DD)
+
+Devuelve
+  from, to    fechas
+  total       número, en euros
+  categories  lista de { category, total, count }` },
+      { text: "3. Implementación: el código que hace el trabajo. El modelo no lo ve, así que puedes cambiarlo sin que lo note.",
+        flows: [], on: "code", say: ["El modelo no ve", "esta parte"],
+        title: "Implementación real, abreviada",
+        code: `async ({ from, to }) => {
+  const range = /* from y to, o el mes en curso */;
+  const summary =
+    summarizeByCategory(await repository.getAll(), range);
+  return success({ /* totales en euros */ });
+}` },
+    ] },
+    call: { tool: "summary_by_category", note: "suma por categoría", steps: [
+      { text: "1. Preguntas «¿En qué gasté más este mes?». El modelo elige la tool por su descripción y pide usarla.",
+        flows: [FROM_MODEL], on: "description", say: ["«Necesito el resumen", "por categoría»"],
+        title: "Lo que pide el modelo",
+        code: `{
+  "name": "summary_by_category",
+  "arguments": {}
+}` },
+      { text: "2. La aplicación llama al servidor, que comprueba que los parámetros cumplen el contrato.",
+        flows: [CALL], on: "contract", say: ["Sin fechas: válido,", "son opcionales"],
+        title: "Comprobación",
+        code: `from  no está, y es opcional  ✓
+to    no está, y es opcional  ✓` },
+      { text: "3. Como lo cumplen, se ejecuta la implementación, que lee los gastos y suma.",
+        flows: ["M340 195V226", "M340 290V346"], on: "code", say: ["Solo este código", "lee tus gastos"],
+        title: "Implementación real, abreviada",
+        code: `summarizeByCategory(await repository.getAll(), range)` },
+      { text: "4. El resultado, con la forma que promete el contrato, vuelve al modelo a través de la aplicación.",
+        flows: ["M235 260H80V199", TO_MODEL], on: "", say: ["Resultado:", "hogar, 850 €"],
+        title: "Resultado, con gastos inventados",
+        code: `{
+  "from": "2026-12-01",
+  "to": "2026-12-31",
+  "total": 1137.5,
+  "categories": [
+    { "category": "home", "total": 850, "count": 1 },
+    { "category": "food", "total": 242.5, "count": 2 },
+    { "category": "transport", "total": 45, "count": 1 }
+  ]
+}` },
+    ] },
+    error: { tool: "add_expense", note: "guarda el gasto", steps: [
+      { text: "1. El modelo pide añadir un gasto, pero con un importe negativo.",
+        flows: [FROM_MODEL], on: "", say: ["«Añade una comida", "de −12 €»"],
+        title: "Lo que pide el modelo",
+        code: `{
+  "name": "add_expense",
+  "arguments": {
+    "amount": -12,
+    "category": "food",
+    "description": "Comida"
+  }
+}` },
+      { text: "2. El servidor lo compara con el contrato: el importe debe ser mayor que cero.",
+        flows: [CALL], on: "contract", say: ["−12 no cumple", "el contrato"],
+        title: "Lo que dice el contrato sobre amount",
+        code: `"amount": {
+  "type": "number",
+  "exclusiveMinimum": 0,
+  "multipleOf": 0.01,
+  "description": "Amount in euros, with at most two decimals"
+}` },
+      { text: "3. La implementación no llega a ejecutarse. El modelo recibe un error que explica el problema.",
+        flows: ["M235 165H144", TO_MODEL], on: "contract", off: true, say: ["Error: el importe debe", "ser mayor que cero"],
+        title: "Respuesta real, abreviada",
+        code: `{
+  "isError": true,
+  "content": [{
+    "type": "text",
+    "text": "[…] Invalid arguments for tool add_expense:
+Too small: expected number to be >0 at amount"
+  }]
+}` },
+      { text: "4. Con ese mensaje, el modelo puede corregir la llamada o preguntarte.",
+        flows: [FROM_MODEL], on: "", say: ["«Añade una comida", "de 12 €»"],
+        title: "Segundo intento",
+        code: `{
+  "name": "add_expense",
+  "arguments": {
+    "amount": 12,
+    "category": "food",
+    "description": "Comida"
+  }
+}` },
+    ] },
+  };
+  let mode = "define", now = 0;
+
+  const draw = () => {
+    const { tool, note, steps } = modes[mode], step = steps[now];
+    $("tool").textContent = tool;
+    $("codeNote").textContent = step.off ? "no se ejecuta" : note;
+    $("flows").innerHTML = step.flows.map(d => `<path d="${d}" marker-end="url(#tip)"/>`).join("");
+    for (const part of ["description", "contract", "code"])
+      $("p-" + part).querySelector("rect").classList.toggle("on", part === step.on);
+    for (const part of ["code", "data"]) $("p-" + part).classList.toggle("off", !!step.off);
+    [$("say1").textContent, $("say2").textContent] = step.say;
+    $("codeTitle").textContent = step.title;
+    $("code").textContent = step.code;
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+    $("steps").querySelectorAll("button").forEach((b, i) => i === now ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
+    $("next").textContent = now === steps.length - 1 ? "Volver a empezar" : "Siguiente paso";
+  };
+  const open = name => {
+    mode = name; now = 0;
+    $("steps").replaceChildren(...modes[mode].steps.map(({ text }, i) => {
+      const item = document.createElement("li"), button = document.createElement("button");
+      button.textContent = text;
+      button.onclick = () => { now = i; draw(); };
+      item.append(button);
+      return item;
+    }));
+    draw();
+  };
+  document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => open(b.dataset.mode));
+  $("next").onclick = () => { now = (now + 1) % modes[mode].steps.length; draw(); };
+  open(mode);
+}
+</script>
+</body>
+</html>

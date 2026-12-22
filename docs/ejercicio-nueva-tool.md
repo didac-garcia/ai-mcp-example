@@ -11,4 +11,4 @@ Vamos a añadir `top_expenses`, que devuelve los N gastos más altos de un rango
    - **`outputSchema`** y **`annotations`** (`readOnlyHint: true`, porque solo lee).
    - **Handler**: lee los gastos con `repository.getAll()`, llama a tu función y devuelve `success({ ... })`, con importes en euros (`toExpenseOutput`).
 4. **Probar.** `npm run build` y `npm run inspector`: la tool nueva debe aparecer en la lista. Llámala con argumentos válidos y con otros que no lo sean.
-5. **Usarla.** Reinicia el cliente (o reconecta el servidor desde `/mcp` en Claude Code) y pregunta: «¿Cuáles han sido mis 3 gastos más caros este mes?».
+5. **Usarla.** Reinicia la aplicación (o reconecta el servidor desde `/mcp` en Claude Code) y pregunta: «¿Cuáles han sido mis 3 gastos más caros este mes?».

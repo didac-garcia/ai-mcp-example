@@ -31,3 +31,9 @@ _Evitar_: subtotal
 **Resumen por categoría** (`CategorySummary`):
 Los totales de categoría de un rango de fechas, junto con el total general de ese rango.
 _Evitar_: informe, estadística
+
+## Lenguaje de MCP
+
+**Aplicación**:
+El programa de IA que usa la persona, como Claude Code o Cursor: habla con el modelo y usa en su nombre los servidores MCP. En la documentación de MCP es el _host_, y contiene un _cliente_ por cada servidor.
+_Evitar_: cliente, host
