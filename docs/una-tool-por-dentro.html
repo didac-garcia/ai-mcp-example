@@ -30,6 +30,7 @@ button:hover { background: #ffffff1a; }
 .steps { list-style: none; padding: 0; margin: 0 0 14px; }
 .steps button { width: 100%; text-align: left; border: 0; line-height: 1.4; }
 .steps [aria-current] { background: var(--sky); color: var(--bg); }
+#next { margin-top: 16px; }
 figure { margin: 20px 0 0; }
 figcaption { font-size: 14px; opacity: .85; margin-bottom: 6px; }
 pre { margin: 0; padding: 14px 16px; background: var(--deep); border-radius: 6px; font: 14px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -56,26 +57,28 @@ th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; borde
     <button data-mode="error" aria-pressed="false">Una llamada con un error</button>
   </div>
   <div class="split">
-    <svg id="map" viewBox="0 0 480 430" role="img" aria-label="El modelo habla con la aplicación de IA, y la aplicación con el servidor. Cada tool del servidor tiene una descripción y un contrato, que son su parte pública, y una implementación, que el modelo no ve y es la única que accede a los gastos.">
-      <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
-      <rect x="220" y="20" width="240" height="290" rx="10" fill="#071b30" stroke="#8fd3ff" stroke-width="2"/>
-      <g stroke="#8fd3ff" stroke-width="2" opacity=".5"><path d="M80 80V135M140 165H235M340 195V230M340 290V350"/></g>
-      <path d="M220 212H460" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>
-      <g text-anchor="middle" fill="#0a2540" font-size="17" font-weight="600">
-        <text id="tool" x="340" y="46" fill="#fff" font-size="15" font-family="ui-monospace, Consolas, monospace"></text>
-        <rect x="20" y="20" width="120" height="60" rx="8" fill="#fff"/><text x="80" y="47">Modelo</text><text x="80" y="67" font-size="12.5" font-weight="400">Opus, Grok…</text>
-        <rect x="20" y="135" width="120" height="60" rx="8" fill="#fff"/><text x="80" y="162">Aplicación</text><text x="80" y="182" font-size="12" font-weight="400">Claude Code, Cursor</text>
-        <g id="p-description"><rect x="235" y="60" width="210" height="60" rx="8" fill="#8fd3ff"/><text x="340" y="87">Descripción</text><text x="340" y="107" font-size="12.5" font-weight="400">qué hace y cuándo usarla</text></g>
-        <g id="p-contract"><rect x="235" y="135" width="210" height="60" rx="8" fill="#8fd3ff"/><text x="340" y="162">Contrato</text><text x="340" y="182" font-size="12.5" font-weight="400">qué acepta y qué devuelve</text></g>
-        <g id="p-code"><rect x="235" y="230" width="210" height="60" rx="8" fill="#fff"/><text x="340" y="257">Implementación</text><text id="codeNote" x="340" y="277" font-size="12.5" font-weight="400"></text></g>
-        <g id="p-data"><path d="M275 362v40c0 16 130 16 130 0v-40" fill="#8fd3ff"/><ellipse cx="340" cy="362" rx="65" ry="12" fill="#c7e9ff"/><text x="340" y="398">Tus gastos</text></g>
-      </g>
-      <g id="flows" fill="none" stroke="#ff5c8a" stroke-width="5"></g>
-      <g font-size="16" fill="#fff"><text id="say1" x="20" y="345"></text><text id="say2" x="20" y="368"></text></g>
-    </svg>
+    <div>
+      <svg id="map" viewBox="0 0 480 430" role="img" aria-label="El modelo habla con la aplicación de IA, y la aplicación con el servidor. Cada tool del servidor tiene una descripción y un contrato, que son su parte pública, y una implementación, que el modelo no ve y es la única que accede a los gastos.">
+        <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+        <rect x="220" y="20" width="240" height="290" rx="10" fill="#071b30" stroke="#8fd3ff" stroke-width="2"/>
+        <g stroke="#8fd3ff" stroke-width="2" opacity=".5"><path d="M80 80V135M140 165H235M340 195V230M340 290V350"/></g>
+        <path d="M220 212H460" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>
+        <g text-anchor="middle" fill="#0a2540" font-size="17" font-weight="600">
+          <text id="tool" x="340" y="46" fill="#fff" font-size="15" font-family="ui-monospace, Consolas, monospace"></text>
+          <rect x="20" y="20" width="120" height="60" rx="8" fill="#fff"/><text x="80" y="47">Modelo</text><text x="80" y="67" font-size="12.5" font-weight="400">Opus, Grok…</text>
+          <rect x="20" y="135" width="120" height="60" rx="8" fill="#fff"/><text x="80" y="162">Aplicación</text><text x="80" y="182" font-size="12" font-weight="400">Claude Code, Cursor</text>
+          <g id="p-description"><rect x="235" y="60" width="210" height="60" rx="8" fill="#8fd3ff"/><text x="340" y="87">Descripción</text><text x="340" y="107" font-size="12.5" font-weight="400">qué hace y cuándo usarla</text></g>
+          <g id="p-contract"><rect x="235" y="135" width="210" height="60" rx="8" fill="#8fd3ff"/><text x="340" y="162">Contrato</text><text x="340" y="182" font-size="12.5" font-weight="400">qué acepta y qué devuelve</text></g>
+          <g id="p-code"><rect x="235" y="230" width="210" height="60" rx="8" fill="#fff"/><text x="340" y="257">Implementación</text><text id="codeNote" x="340" y="277" font-size="12.5" font-weight="400"></text></g>
+          <g id="p-data"><path d="M275 362v40c0 16 130 16 130 0v-40" fill="#8fd3ff"/><ellipse cx="340" cy="362" rx="65" ry="12" fill="#c7e9ff"/><text x="340" y="398">Tus gastos</text></g>
+        </g>
+        <g id="flows" fill="none" stroke="#ff5c8a" stroke-width="5"></g>
+        <g font-size="16" fill="#fff"><text id="say1" x="20" y="345"></text><text id="say2" x="20" y="368"></text></g>
+      </svg>
+      <button id="next"></button>
+    </div>
     <div>
       <ol class="steps" id="steps"></ol>
-      <button id="next"></button>
       <figure aria-live="polite"><figcaption id="codeTitle"></figcaption><pre id="code"></pre></figure>
     </div>
   </div>
