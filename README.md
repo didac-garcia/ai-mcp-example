@@ -6,10 +6,20 @@ Servidor MCP de ejemplo, escrito en TypeScript, para aprender qué es el **Model
 
 Un modelo de lenguaje solo sabe lo que aprendió al entrenarse y lo que le escribes en el chat: no puede ver tus datos ni hacer nada en tus sistemas. **MCP** es un protocolo estándar que conecta la IA con programas que sí pueden hacerlo.
 
-- **Cliente**: la aplicación de IA (Claude Desktop, Cursor, Claude Code). Arranca el servidor y habla con él.
-- **Servidor**: un programa pequeño, como este, que ofrece capacidades al cliente. Aquí se comunican por **stdio**: el cliente lanza el proceso y se intercambian mensajes JSON-RPC por la entrada y la salida estándar.
-- **Tools**: acciones que **el modelo decide usar**. El modelo lee el nombre, la descripción y el esquema de entrada de cada tool y decide cuándo llamarla y con qué argumentos. Este servidor ofrece cuatro.
-- **Resources**: datos de solo lectura identificados por una URI (como un fichero). Los adjunta **el usuario o la aplicación**, no el modelo. Este servidor no ofrece ninguno, pero es la otra pieza básica del protocolo.
+Intervienen tres piezas:
+
+- **Cliente**: la aplicación de IA que usas (Claude Desktop, Cursor, Claude Code). Arranca el servidor y hace de intermediario entre él y el modelo.
+- **Servidor**: un programa pequeño, como este, que sabe hacer unas pocas cosas concretas. Aquí, consultar y modificar tus gastos.
+- **Tools**: cada una de esas cosas. Tienen un nombre, una descripción y unos parámetros, que el modelo lee para decidir cuál usar.
+
+Por ejemplo, si preguntas «¿En qué gasté más este mes?»:
+
+1. El cliente envía al modelo tu pregunta y la lista de tools disponibles.
+2. El modelo decide que necesita `summary_by_category` y pide usarla.
+3. El cliente llama a esa tool en el servidor, que lee los gastos y devuelve el total por categoría.
+4. El modelo recibe esos datos y te responde: «En casa, 850 €».
+
+Con MCP, el modelo no toca tus datos directamente: solo puede pedir lo que ofrecen las tools. Este servidor ofrece cuatro:
 
 | Tool | Qué hace |
 |---|---|
@@ -19,6 +29,8 @@ Un modelo de lenguaje solo sabe lo que aprendió al entrenarse y lo que le escri
 | `delete_expense` | Borra un gasto por su `id`. |
 
 Las categorías son `food`, `transport`, `leisure`, `home`, `health` y `other`. El vocabulario del dominio está en [CONTEXT.md](CONTEXT.md).
+
+**Detalles técnicos**: el cliente y el servidor se comunican por **stdio** (la entrada y la salida estándar del proceso) con mensajes en formato JSON-RPC. MCP también define los **resources**, datos de solo lectura que normalmente adjunta el usuario o la aplicación, pero este servidor no ofrece ninguno.
 
 ## 2. Instalación y compilación
 
