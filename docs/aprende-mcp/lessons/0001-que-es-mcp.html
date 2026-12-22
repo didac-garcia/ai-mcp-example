@@ -26,6 +26,7 @@ a { color: var(--sky); }
 .deep { background: var(--deep); }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); align-items: center; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
+.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .source { margin-block: 32px 0; font-size: 14px; opacity: .85; }
 svg { display: block; width: 100%; height: auto; }
 button { font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 6px; min-height: 44px; padding: 8px 16px; cursor: pointer; }
@@ -130,7 +131,7 @@ header .split { align-items: start; }
   <div class="three">
     <div><h3>Consultar</h3><p>Responder con información actual y tuya: «¿En qué gasté más este mes?». Una empresa puede conectar sus bases de datos a un chat.</p></div>
     <div><h3>Actuar</h3><p>Hacer cambios, no solo describirlos: «Añade la comida de hoy, 12 €». También crear una cita o enviar un mensaje, si hay un servidor que lo permita.</p></div>
-    <div><h3>Combinar</h3><p>Usar varios servidores en una misma petición, por ejemplo tu calendario y tus notas de Notion. O partir de un diseño de Figma para crear una web.</p></div>
+    <div><h3>Combinar</h3><p>Usar varios servidores en una misma petición: «Mira qué reuniones tengo mañana y créame en Notion una nota para preparar cada una». La IA consulta un servidor y usa el resultado en el otro.</p></div>
   </div>
   <p><span>Las <b>tools</b> son lo más habitual, y es el modelo quien decide cuándo usarlas. Un servidor también puede ofrecer <b>resources</b> (información de consulta que gestiona la aplicación) y <b>prompts</b> (plantillas de instrucciones que eliges tú). El de este repositorio solo ofrece tools.</span></p>
   <p class="source">Fuentes: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">ejemplos de uso</a> y <a href="https://modelcontextprotocol.io/docs/learn/server-concepts">qué ofrece un servidor</a>.</p>
@@ -138,10 +139,11 @@ header .split { align-items: start; }
 
 <section class="deep">
   <h2>Qué conviene tener presente</h2>
-  <div class="three">
-    <div><h3>El servidor pone los límites</h3><p>A través de él, la IA solo puede hacer lo que ofrecen sus tools. Si no hay una para enviar correos, no los envía.</p></div>
-    <div><h3>Los permisos dependen de la aplicación</h3><p>MCP pide contar con tu consentimiento antes de usar una tool, pero no puede imponerlo. Lee lo que apruebas y conecta solo servidores de confianza.</p></div>
-    <div><h3>El modelo ve los resultados</h3><p>Lo que devuelve una tool llega al modelo, que suele estar en los sistemas de su proveedor. Y aun con datos correctos puede equivocarse.</p></div>
+  <div class="three two">
+    <div><h3>La IA solo puede hacer lo que el servidor ofrece</h3><p>El servidor de gastos permite consultarlos, añadirlos y borrarlos de uno en uno. No tiene ninguna tool para modificarlos, así que la IA no puede pedírselo.</p></div>
+    <div><h3>Lee antes de aceptar</h3><p>Muchas aplicaciones te piden permiso antes de usar una tool, pero depende de cada una y de cómo la configures. Fíjate sobre todo en las que cambian o borran datos, y conecta solo servidores de confianza.</p></div>
+    <div><h3>Tus datos llegan al modelo</h3><p>Lo que devuelve el servidor se envía al modelo, que normalmente funciona en los sistemas de otra empresa, como Anthropic u OpenAI. Antes de conectar datos del trabajo, comprueba que está permitido.</p></div>
+    <div><h3>La IA puede equivocarse</h3><p>Con datos reales acierta más, pero puede elegir mal la tool o interpretar mal el resultado. Comprueba lo importante.</p></div>
   </div>
   <p class="source">Fuente: <a href="https://modelcontextprotocol.io/specification/latest">especificación de MCP</a>, apartado de seguridad y confianza.</p>
 </section>
