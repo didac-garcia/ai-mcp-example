@@ -38,6 +38,10 @@ button:hover { background: #ffffff1a; }
 /* Recorrido por pasos */
 .steps { list-style: none; padding: 0; margin: 0 0 14px; }
 .steps button { width: 100%; text-align: left; border: 0; border-radius: 6px; line-height: 1.4; }
+header .split { align-items: start; }
+.modes { display: flex; gap: 8px; margin-bottom: 16px; }
+.modes [aria-pressed=true] { background: #fff; color: var(--bg); font-weight: 600; }
+[hidden] { display: none; }
 .steps [aria-current] { background: var(--sky); color: var(--bg); }
 
 /* Test */
@@ -55,7 +59,7 @@ button:hover { background: #ffffff1a; }
 
 <header>
   <h1>MCP conecta la IA con tus datos y herramientas</h1>
-  <p><span>Por sí solo, un modelo de IA no puede ver tus gastos, tu calendario ni tus documentos. MCP (<i>Model Context Protocol</i>) es la forma estándar de darle acceso. Sigue una pregunta de principio a fin:</span></p>
+  <p><span>Por sí solo, un modelo de IA no puede ver tus gastos, tu calendario ni tus documentos. MCP (<i>Model Context Protocol</i>) es la forma estándar de darle acceso. Compara qué pasa con la misma pregunta sin MCP y con MCP:</span></p>
   <div class="split">
     <svg id="map" viewBox="0 0 400 400" role="img" aria-label="Tú hablas con la aplicación de IA. La aplicación habla con el modelo y, mediante MCP, con el servidor. Solo el servidor accede a los datos.">
       <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
@@ -71,14 +75,25 @@ button:hover { background: #ffffff1a; }
         <rect x="20" y="170" width="130" height="60" rx="8" fill="#fff"/><text x="85" y="206">App de IA</text>
         <g class="mcp">
           <rect x="250" y="170" width="130" height="60" rx="8" fill="#8fd3ff"/><text x="315" y="206">Servidor</text>
-          <path d="M250 332v44c0 16 130 16 130 0v-44" fill="#8fd3ff"/><ellipse cx="315" cy="332" rx="65" ry="12" fill="#c7e9ff"/><text x="315" y="369">Tus gastos</text>
           <text x="200" y="224" fill="#fff">MCP</text>
+        </g>
+        <g>
+          <path d="M250 332v44c0 16 130 16 130 0v-44" fill="#8fd3ff"/><ellipse cx="315" cy="332" rx="65" ry="12" fill="#c7e9ff"/><text x="315" y="369">Tus gastos</text>
         </g>
       </g>
       <g font-size="16" fill="#fff"><text id="say1" x="20" y="335"></text><text id="say2" x="20" y="358"></text></g>
     </svg>
     <div>
-      <ol class="steps" id="steps">
+      <div class="modes">
+        <button id="without" aria-pressed="false">Sin MCP</button>
+        <button id="with" aria-pressed="true">Con MCP</button>
+      </div>
+      <ol class="steps" id="steps-without" hidden>
+        <li><button>1. Preguntas a la aplicación de IA: Claude, Cursor…</button></li>
+        <li><button>2. La aplicación pasa al modelo tu pregunta, y nada más.</button></li>
+        <li><button>3. El modelo no puede ver tus gastos: te lo dice o, peor, se inventa la respuesta.</button></li>
+      </ol>
+      <ol class="steps" id="steps-with">
         <li><button>1. Preguntas a la aplicación de IA: Claude, Cursor…</button></li>
         <li><button>2. La aplicación pasa al modelo tu pregunta y la lista de <i>tools</i>: lo que el servidor sabe hacer.</button></li>
         <li><button>3. El modelo elige una tool y pide usarla.</button></li>
@@ -87,7 +102,6 @@ button:hover { background: #ffffff1a; }
         <li><button>6. El modelo redacta la respuesta y la aplicación te la muestra.</button></li>
       </ol>
       <button id="next">Siguiente paso</button>
-      <button id="unplug">Desconectar el servidor</button>
     </div>
   </div>
 </header>
@@ -174,33 +188,43 @@ function renderQuiz(root, questions) {
 {
   const $ = id => document.getElementById(id);
   // Por paso: flecha, segunda flecha y texto en dos líneas
-  const steps = [
-    ["M85 80V166", "", "«¿En qué gasté más", "este mes?»"],
-    ["M150 170L247 83", "", "Tu pregunta", "+ lista de tools"],
-    ["M250 80L153 167", "", "«Necesito el resumen", "por categoría»"],
-    ["M150 200H246", "", "Petición: resumen", "por categoría"],
-    ["M315 320V234", "M250 200H154", "Resultado:", "hogar, 850 €"],
-    ["M250 80L153 167", "M85 170V84", "«En lo que más,", "en casa: 850 €»"],
-  ];
-  const buttons = [...$("steps").querySelectorAll("button")];
-  let now = 0, off = false;
+  const flows = {
+    without: [
+      ["M85 80V166", "", "«¿En qué gasté más", "este mes?»"],
+      ["M150 170L247 83", "", "Solo tu pregunta", ""],
+      ["M250 80L153 167", "M85 170V84", "«No tengo acceso", "a tus gastos»"],
+    ],
+    with: [
+      ["M85 80V166", "", "«¿En qué gasté más", "este mes?»"],
+      ["M150 170L247 83", "", "Tu pregunta", "+ lista de tools"],
+      ["M250 80L153 167", "", "«Necesito el resumen", "por categoría»"],
+      ["M150 200H246", "", "Petición: resumen", "por categoría"],
+      ["M315 320V234", "M250 200H154", "Resultado:", "hogar, 850 €"],
+      ["M250 80L153 167", "M85 170V84", "«En lo que más,", "en casa: 850 €»"],
+    ],
+  };
+  const modes = Object.keys(flows);
+  let mode = "with", now = 0;
 
   const draw = () => {
-    const [a, b, t1, t2] = off ? ["M85 170V84", "", "«No tengo acceso", "a tus gastos»"] : steps[now];
+    const [a, b, t1, t2] = flows[mode][now];
     $("flow").setAttribute("d", a);
     $("flow2").setAttribute("d", b);
     $("say1").textContent = t1;
     $("say2").textContent = t2;
-    document.querySelectorAll("#map .mcp").forEach(e => e.setAttribute("opacity", off ? ".15" : "1"));
-    buttons.forEach((e, i) => i === now && !off ? e.setAttribute("aria-current", "step") : e.removeAttribute("aria-current"));
-    $("next").textContent = now === steps.length - 1 ? "Volver a empezar" : "Siguiente paso";
-    $("next").disabled = off;
-    $("next").style.opacity = off ? .4 : 1;
-    $("unplug").textContent = off ? "Conectar el servidor" : "Desconectar el servidor";
+    document.querySelectorAll("#map .mcp").forEach(e => e.setAttribute("visibility", mode === "with" ? "visible" : "hidden"));
+    for (const m of modes) {
+      $(m).setAttribute("aria-pressed", m === mode);
+      $("steps-" + m).hidden = m !== mode;
+    }
+    $("steps-" + mode).querySelectorAll("button").forEach((e, i) => i === now ? e.setAttribute("aria-current", "step") : e.removeAttribute("aria-current"));
+    $("next").textContent = now === flows[mode].length - 1 ? "Volver a empezar" : "Siguiente paso";
   };
-  buttons.forEach((e, i) => e.onclick = () => { now = i; off = false; draw(); });
-  $("next").onclick = () => { now = (now + 1) % steps.length; draw(); };
-  $("unplug").onclick = () => { off = !off; now = 0; draw(); };
+  for (const m of modes) {
+    $(m).onclick = () => { mode = m; now = 0; draw(); };
+    $("steps-" + m).querySelectorAll("button").forEach((e, i) => e.onclick = () => { now = i; draw(); });
+  }
+  $("next").onclick = () => { now = (now + 1) % flows[mode].length; draw(); };
   draw();
 
   const apps = [40, 90, 140], systems = [21, 67, 113, 159];
