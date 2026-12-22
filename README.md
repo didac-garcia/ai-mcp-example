@@ -38,7 +38,8 @@ Al arrancar por primera vez, el servidor crea `data/expenses.json` con unos 25 g
 | `npm run build` | Compila `src/` a `dist/`. Repítelo cada vez que cambie el código: todo lo que arranca el servidor usa `dist/`. |
 | `npm start` | Arranca el servidor a mano, solo para comprobar que no da errores. Muestra un mensaje y se queda esperando; se cierra con `Ctrl+C`. |
 | `npm test` | Ejecuta los tests con Vitest. No tocan `data/expenses.json`. |
-| `npm run seed` | Regenera los datos de ejemplo. Útil para dejarlo todo como estaba después de una demo. |
+| `npm run typecheck` | Comprueba los tipos sin compilar. |
+| `npm run seed` | **Borra todos los gastos**, también los que hayas añadido tú, y los sustituye por los de ejemplo. Útil para empezar de cero después de una demo. |
 | `npm run inspector` | Abre el servidor en el MCP Inspector. |
 
 **Para usar el servidor con una IA no hace falta `npm start`**: cada cliente arranca su propio proceso (ver la [sección 4](#4-conectarlo-a-un-cliente)). Si cambias el código, compila y reconecta el servidor en el cliente.
@@ -113,7 +114,7 @@ El chat de Claude Desktop no lee estos ficheros. Tampoco accede a tu disco por d
 
 ## 5. Demo: antes y después de conectar el MCP
 
-Haz estas preguntas **primero sin el servidor conectado** y después con él:
+Haz estas preguntas **primero sin el servidor conectado** y después con él. Si ya lo has conectado, desactívalo antes: en Claude Code, desde `/mcp`; en Cursor, desde **Settings → MCP**.
 
 1. «¿En qué gasté más este mes?»
 2. «Añade la comida de hoy, 12 €, y dime cuánto llevo en comida este mes.»
@@ -127,7 +128,7 @@ Haz estas preguntas **primero sin el servidor conectado** y después con él:
 - La IA elige sola la tool adecuada a partir de su descripción, y en la pregunta 2 encadena dos (`add_expense` y después `summary_by_category`).
 - Traduce lenguaje natural a argumentos: «comida» pasa a `category: "food"`; «los últimos dos meses», a fechas concretas.
 - En la pregunta 4 primero busca el `id` con `list_expenses`. Además, `delete_expense` está marcada como destructiva (`destructiveHint`), y los clientes pueden usar esa marca para pedir confirmación antes de ejecutarla.
-- Los datos cambian de verdad: abre `data/expenses.json` para comprobarlo. Al terminar, `npm run seed` lo deja como estaba.
+- Los datos cambian de verdad: abre `data/expenses.json` para comprobarlo. Al terminar, puedes volver a los datos de ejemplo con `npm run seed`, pero perderás todos los gastos que hayas registrado.
 
 ## 6. Ejercicio: añadir una tool nueva
 
