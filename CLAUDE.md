@@ -6,6 +6,10 @@ When those tools are missing or failing, end the expense request there: tell the
 
 `npm run seed` replaces every expense with sample data. Run it only when the user asks for it by name or asks to reset the data; it is not a repair for the server.
 
+## Documentation
+
+`docs/estructura-del-codigo.md` describes the layout of `src/`. When you add, rename or remove a file there, update it in the same change if it no longer matches.
+
 ## Agent skills
 
 ### Issue tracker
