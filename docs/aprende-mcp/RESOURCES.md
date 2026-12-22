@@ -16,4 +16,4 @@ Consultados el 22 de diciembre de 2026, con la especificación 2026-07-28 como v
 ## Comunidad
 
 - [Canales oficiales](https://modelcontextprotocol.io/community/communication)
-  Para quien quiera contribuir al protocolo; el Discord no es un canal de soporte. Para dudas de uso, es mejor preguntar a los compañeros que ya lo hayan probado.
+  Para quien quiera contribuir al protocolo; el Discord no es un canal de soporte. Para dudas de uso, es mejor abrir este repositorio con Claude Code o Cursor y preguntar a la IA.
