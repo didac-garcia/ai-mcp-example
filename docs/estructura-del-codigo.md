@@ -18,7 +18,13 @@ src/
 test/             Tests de dominio, conversión de importes, repositorio y servidor
 ```
 
-Decisiones de diseño que conviene conocer:
+## Cómo se comunica con la aplicación
+
+La documentación de MCP llama *host* a la aplicación y *cliente* a la parte de ella que habla con cada servidor. La aplicación arranca el servidor y se comunica con él por **stdio** (la entrada y la salida estándar del proceso) con mensajes en formato JSON-RPC.
+
+MCP también define los **resources**, datos de solo lectura que normalmente adjunta el usuario o la aplicación, pero este servidor no ofrece ninguno.
+
+## Decisiones de diseño
 
 - **stdout está reservado para el protocolo.** Con stdio, cualquier `console.log` corrompería los mensajes JSON-RPC; los logs van a stderr con `console.error`.
 - **Los importes se guardan en céntimos enteros** para que las sumas sean exactas; las tools trabajan en euros. Ver [docs/adr/0001-importes-en-centimos-enteros.md](adr/0001-importes-en-centimos-enteros.md).
