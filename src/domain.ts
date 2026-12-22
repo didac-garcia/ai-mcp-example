@@ -41,14 +41,6 @@ export interface CategorySummary extends DateRange {
   categories: CategoryTotal[];
 }
 
-export function eurosToCents(euros: number): number {
-  return Math.round(euros * 100);
-}
-
-export function centsToEuros(cents: number): number {
-  return cents / 100;
-}
-
 /** Formats a date using the local calendar, not UTC. */
 export function toIsoDate(date: Date): IsoDate {
   const year = date.getFullYear();

@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { CategorySchema, IsoDateSchema, centsToEuros, type Expense } from "../domain.js";
+import { CategorySchema, IsoDateSchema, type Expense } from "../domain.js";
+import { centsToEuros } from "./money.js";
 
 /** An expense as the tools return it: in euros, while the domain works in cents. */
 export const ExpenseOutputSchema = z.object({
