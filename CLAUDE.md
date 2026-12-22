@@ -1,3 +1,11 @@
+## Expense data
+
+The tools of the `expenses` MCP server are the only way to read or change the user's expenses. The JSON file behind them (`data/expenses.json`, or wherever `EXPENSES_DATA_PATH` points) is private to the server, in this checkout and in every other one.
+
+When those tools are missing or failing, end the expense request there: tell the user that the server is unavailable and that you cannot answer without it, and suggest `npm install`, `npm run build` and reconnecting the server. Reaching the data another way (shell commands, scripts, running `dist/` or importing the repository class) counts as reading the file.
+
+`npm run seed` replaces every expense with sample data. Run it only when the user asks for it by name or asks to reset the data; it is not a repair for the server.
+
 ## Agent skills
 
 ### Issue tracker

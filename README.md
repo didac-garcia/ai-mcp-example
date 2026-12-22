@@ -100,6 +100,17 @@ En JSON la barra invertida es un carácter especial, así que cada `\` de la rut
 
 > **Si usas fnm, nvm-windows u otro gestor de versiones de Node**, puede que Claude Desktop y Cursor no encuentren `node`, porque no arrancan desde tu terminal. En ese caso pon en `command` la ruta absoluta de `node.exe` (también con `\\`).
 
+### Si el servidor no está disponible
+
+Si el MCP falla, una IA con acceso a la carpeta podría buscar los gastos directamente en `data/expenses.json`, sin pasar por las tools ni por sus validaciones. El repositorio lo evita de dos formas:
+
+- **Reglas**: [.claude/settings.json](.claude/settings.json) deniega a Claude Code leer y editar ese fichero, y [.cursorignore](.cursorignore) lo oculta al agente de Cursor. Se aplican siempre, también con el servidor conectado, al que no le afectan.
+- **Instrucciones**: [CLAUDE.md](CLAUDE.md) indica a la IA que avise y se detenga. Cursor las recibe a través de [.cursor/rules/expense-data.mdc](.cursor/rules/expense-data.mdc).
+
+Esto evita atajos, pero **no es una barrera de seguridad**: las reglas no cubren todo lo que puede hacer un script lanzado desde la terminal. Además, si cambias la ruta con `EXPENSES_DATA_PATH`, tienes que adaptar las reglas.
+
+El chat de Claude Desktop no lee estos ficheros. Tampoco accede a tu disco por defecto: si le das acceso a carpetas, deja fuera `data/`.
+
 ## 5. Demo: antes y después de conectar el MCP
 
 Haz estas preguntas **primero sin el servidor conectado** y después con él:
