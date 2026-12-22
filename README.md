@@ -41,8 +41,6 @@ Al arrancar por primera vez, el servidor crea `data/expenses.json` con unos 25 g
 | `npm run seed` | Regenera los datos de ejemplo. Útil para dejarlo todo como estaba después de una demo. |
 | `npm run inspector` | Abre el servidor en el MCP Inspector. |
 
-Para usar otro fichero de datos, define la variable de entorno `EXPENSES_DATA_PATH` con su ruta.
-
 ## 3. Probarlo con el Inspector
 
 El [MCP Inspector](https://github.com/modelcontextprotocol/inspector) es un cliente MCP de depuración: muestra las tools tal como las ve el modelo y los mensajes en crudo.
@@ -107,7 +105,7 @@ Si el MCP falla, una IA con acceso a la carpeta podría buscar los gastos direct
 - **Reglas**: [.claude/settings.json](.claude/settings.json) deniega a Claude Code leer y editar ese fichero, y [.cursorignore](.cursorignore) lo oculta al agente de Cursor. Se aplican siempre, también con el servidor conectado, al que no le afectan. Además, Claude Code pide confirmación antes de ejecutar `npm run seed`, que sustituye todos los gastos por datos de ejemplo.
 - **Instrucciones**: [CLAUDE.md](CLAUDE.md) indica a la IA que avise y se detenga. Cursor las recibe a través de [.cursor/rules/expense-data.mdc](.cursor/rules/expense-data.mdc).
 
-Esto evita atajos, pero **no es una barrera de seguridad**: las reglas no cubren todo lo que puede hacer un script lanzado desde la terminal. Además, si cambias la ruta con `EXPENSES_DATA_PATH`, tienes que adaptar las reglas.
+Esto evita atajos, pero **no es una barrera de seguridad**: las reglas no cubren todo lo que puede hacer un script lanzado desde la terminal.
 
 El chat de Claude Desktop no lee estos ficheros. Tampoco accede a tu disco por defecto: si le das acceso a carpetas, deja fuera `data/`.
 
