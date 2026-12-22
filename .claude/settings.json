@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//**/data/expenses.json*)",
+      "Edit(//**/data/expenses.json*)"
+    ],
+    "ask": [
+      "Bash(npm run seed *)",
+      "Bash(node dist/seed.js *)",
+      "PowerShell(npm run seed *)",
+      "PowerShell(node dist/seed.js *)"
+    ]
+  }
+}
