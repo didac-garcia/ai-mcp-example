@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Aprende qué es MCP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Mismo estilo que aprende-mcp/lessons/0001-que-es-mcp.html */
+:root { color-scheme: dark; --bg: #0a2540; --ink: #fff; --sky: #8fd3ff; --pink: #ff5c8a; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; }
+main { max-width: 1140px; margin-inline: auto; padding: clamp(28px, 6vw, 80px) max(5vw, 16px); }
+h1, h2 { font-weight: 300; line-height: 1.08; margin-block: 0 16px; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5vw, 52px); }
+h2 { font-size: clamp(26px, 3vw, 34px); }
+p { max-width: 68ch; margin-block: 0 14px; }
+a { color: var(--sky); }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-block: 36px; }
+.cards a { display: block; padding: 28px; border-radius: 8px; background: var(--sky); color: var(--bg); text-decoration: none; }
+.cards a:hover { background: #c7e9ff; }
+.cards p { margin: 0; }
+.cards .who { font-weight: 600; margin-bottom: 10px; }
+@media (max-width: 680px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Aprende qué es MCP</h1>
+  <p>MCP (<i>Model Context Protocol</i>) es la forma estándar de conectar la IA con tus datos y herramientas. Aquí lo verás con un ejemplo: un servidor de gastos personales.</p>
+  <div class="cards">
+    <a href="aprende-mcp/lessons/0001-que-es-mcp.html">
+      <p class="who">1. Para todos</p>
+      <h2>Qué es MCP</h2>
+      <p>Qué pasa, paso a paso, cuando haces una pregunta a la IA, sin MCP y con él.</p>
+    </a>
+    <a href="una-tool-por-dentro.html">
+      <p class="who">2. Si programas</p>
+      <h2>Una tool MCP por dentro</h2>
+      <p>Qué defines al crear una tool: descripción, contrato e implementación.</p>
+    </a>
+  </div>
+  <p>Para probarlo en tu ordenador, sigue las instrucciones del <a href="https://github.com/didac-garcia/ai-mcp-example">repositorio</a>.</p>
+</main>
+</body>
+</html>
