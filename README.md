@@ -133,8 +133,8 @@ Vamos a añadir `top_expenses`, que devuelve los N gastos más altos de un rango
 
 1. **Lógica de dominio.** En [src/domain.ts](src/domain.ts), añade una función pura que reciba los gastos, el rango y N, y devuelva los N gastos de mayor importe. No debe saber nada de MCP ni de ficheros.
 2. **Test.** En [test/domain.test.ts](test/domain.test.ts), prueba la función: orden, límite N y rango vacío. Ejecuta `npm test`.
-3. **Registrar la tool.** En [src/server.ts](src/server.ts), dentro de `createServer`, llama a `server.registerTool` copiando la estructura de `list_expenses`:
-   - **Nombre**: añádelo a `TOOL_NAMES` y úsalo desde ahí. En minúsculas y con `_`. La especificación solo admite letras ASCII, dígitos, `_`, `-` y `.` (nada de `ñ` ni tildes).
+3. **Registrar la tool.** Crea `src/tools/top-expenses.ts` con una función `registerTopExpenses`, copiando la estructura de [src/tools/list-expenses.ts](src/tools/list-expenses.ts), y llámala desde `createServer`, en [src/server.ts](src/server.ts):
+   - **Nombre**: añádelo a `TOOL_NAMES`, en [src/tools/names.ts](src/tools/names.ts), y úsalo desde ahí. En minúsculas y con `_`. La especificación solo admite letras ASCII, dígitos, `_`, `-` y `.` (nada de `ñ` ni tildes).
    - **`description`**: escrita para el modelo. Di qué hace, qué devuelve y cuándo usarla. Es lo que más influye en que el modelo la use bien.
    - **`inputSchema`**: con zod, con `.describe()` en cada parámetro (por ejemplo, `limit: z.int().min(1).max(20).default(5)`).
    - **`outputSchema`** y **`annotations`** (`readOnlyHint: true`, porque solo lee).
@@ -147,8 +147,13 @@ Vamos a añadir `top_expenses`, que devuelve los N gastos más altos de un rango
 ```
 src/
   index.ts        Punto de entrada: crea los datos de ejemplo si faltan y conecta el transporte stdio
-  server.ts       Definición de las tools MCP (nombres, descripciones, esquemas y handlers)
-  domain.ts       Modelo de datos y lógica pura: filtros, resumen, fechas y dinero
+  server.ts       Crea el servidor MCP y registra las tools
+  tools/          Un fichero por tool (descripción, esquemas y handler), más lo que comparten:
+    names.ts         Nombres de las tools
+    schemas.ts       Esquemas comunes y conversión de un gasto a euros
+    results.ts       Respuestas de éxito y de error
+    dependencies.ts  Lo que las tools reciben: el repositorio y la fecha actual
+  domain.ts       Modelo de datos y lógica pura: filtros, orden, resumen, fechas y dinero
   repository.ts   Acceso al fichero JSON, con escritura atómica
   sample-data.ts  Datos de ejemplo
   seed.ts         Script de `npm run seed`

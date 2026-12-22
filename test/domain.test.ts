@@ -4,6 +4,7 @@ import {
   eurosToCents,
   filterExpenses,
   IsoDateSchema,
+  sortNewestFirst,
   summarizeByCategory,
   toIsoDate,
   type Expense,
@@ -51,14 +52,23 @@ describe("summarizeByCategory", () => {
 });
 
 describe("filterExpenses", () => {
-  it("filters by date range and category, newest first", () => {
+  it("filters by date range and category", () => {
     const result = filterExpenses(EXPENSES, { from: "2026-12-01", to: "2027-01-31", category: "home" });
 
-    expect(result.map((e) => e.date)).toEqual(["2027-01-01", "2026-12-15"]);
+    expect(result.map((e) => e.date)).toEqual(["2026-12-15", "2027-01-01"]);
   });
 
   it("returns every expense when the filter is empty", () => {
     expect(filterExpenses(EXPENSES, {})).toHaveLength(EXPENSES.length);
+  });
+});
+
+describe("sortNewestFirst", () => {
+  it("sorts by date without changing the original list", () => {
+    const expenses = [expense("2026-12-01", 100, "food"), expense("2026-12-20", 200, "home")];
+
+    expect(sortNewestFirst(expenses).map((e) => e.date)).toEqual(["2026-12-20", "2026-12-01"]);
+    expect(expenses.map((e) => e.date)).toEqual(["2026-12-01", "2026-12-20"]);
   });
 });
 

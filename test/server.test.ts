@@ -55,6 +55,21 @@ describe("MCP server", () => {
     });
   });
 
+  it("lists expenses newest first", async () => {
+    for (const date of ["2026-12-01", "2026-12-20", "2026-12-10"]) {
+      await client.callTool({
+        name: "add_expense",
+        arguments: { amount: 12, category: "food", description: "Lunch", date },
+      });
+    }
+
+    const result = await client.callTool({ name: "list_expenses", arguments: {} });
+
+    expect(result.structuredContent).toMatchObject({
+      expenses: [{ date: "2026-12-20" }, { date: "2026-12-10" }, { date: "2026-12-01" }],
+    });
+  });
+
   it("returns a tool error when deleting an expense that does not exist", async () => {
     const result = await client.callTool({ name: "delete_expense", arguments: { id: crypto.randomUUID() } });
 
