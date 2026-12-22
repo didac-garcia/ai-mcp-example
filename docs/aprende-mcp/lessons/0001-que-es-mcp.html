@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Qué es MCP</title>
+<meta name="claude:search" content="Lección breve en castellano sobre el Model Context Protocol (MCP) para personas sin conocimientos técnicos. Un diagrama interactivo sigue una pregunta sobre gastos paso a paso, y un test final comprueba lo aprendido. Fondo azul marino con acentos celestes y rosas.">
+<meta name="viewport" content="width=device-width">
+<style>
+/* Estilo común de las lecciones */
+:root { color-scheme: dark; --bg: #0a2540; --deep: #071b30; --ink: #fff; --sky: #8fd3ff; --pink: #ff5c8a; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; overflow-x: clip; }
+section, header, footer { padding: clamp(28px, 4vw, 60px) max(5vw, 16px); }
+section > *, header > *, footer > * { max-width: 1140px; margin-inline: auto; }
+h1, h2 { font-weight: 300; line-height: 1.08; margin-block: 0 16px; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5vw, 52px); }
+h2 { font-size: clamp(28px, 4vw, 40px); }
+h3 { font-size: 20px; margin: 0 0 6px; }
+p { margin-block: 0 14px; }
+p, li { max-width: 68ch; }
+section > p, header > p, footer > p { max-width: 1140px; }
+section > p > span, header > p > span { display: block; max-width: 68ch; }
+a { color: var(--sky); }
+.sky { background: var(--sky); color: var(--bg); }
+.sky a { color: inherit; }
+.deep { background: var(--deep); }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
+.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.source { margin-block: 32px 0; font-size: 14px; opacity: .85; }
+svg { display: block; width: 100%; height: auto; }
+button { font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 6px; min-height: 44px; padding: 8px 16px; cursor: pointer; }
+button:hover { background: #ffffff1a; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+@media (max-width: 680px) { .split, .three { grid-template-columns: minmax(0, 1fr); } }
+@media print { body, section, header, footer { background: #fff; color: #000; } a { color: #000; } }
+
+/* Recorrido por pasos */
+.steps { list-style: none; padding: 0; margin: 0 0 14px; }
+.steps button { width: 100%; text-align: left; border: 0; border-radius: 6px; line-height: 1.4; }
+header .split { align-items: start; }
+.modes { display: flex; gap: 8px; margin-bottom: 16px; }
+.modes [aria-pressed=true] { background: #fff; color: var(--bg); font-weight: 600; }
+[hidden] { display: none; }
+.steps [aria-current] { background: var(--sky); color: var(--bg); }
+
+/* Test */
+.quiz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(20px, 4vw, 56px); }
+.quiz fieldset { border: 0; padding: 0; margin: 0; }
+.quiz legend { padding: 0; margin-bottom: 12px; font-weight: 600; }
+.quiz button { display: block; width: 100%; margin-bottom: 8px; text-align: left; }
+.quiz .right { background: var(--sky); color: var(--bg); }
+.quiz .wrong { border-color: var(--pink); text-decoration: line-through; }
+.quiz output { display: block; min-height: 3em; }
+@media (max-width: 680px) { .quiz { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MCP conecta la IA con tus datos y herramientas</h1>
+  <p><span>Por sí solo, un modelo de IA no puede ver tus gastos, tu calendario ni tus documentos. MCP (<i>Model Context Protocol</i>) es la forma estándar de darle acceso.</span></p>
+  <p><span>La <b>aplicación de IA</b> es el programa en el que escribes: Claude Code, Claude Desktop, Cursor… El <b>modelo</b> es la IA que hay detrás y que redacta las respuestas: Claude, GPT…</span></p>
+  <p><span>Compara qué pasa con la misma pregunta sin MCP y con MCP:</span></p>
+  <div class="split">
+    <svg id="map" viewBox="0 0 400 400" role="img" aria-label="Tú hablas con la aplicación de IA. La aplicación habla con el modelo y, mediante MCP, con el servidor. Solo el servidor accede a los datos.">
+      <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker></defs>
+      <g stroke="#8fd3ff" stroke-width="2" opacity=".5">
+        <path d="M85 80V170M150 170L250 80"/>
+        <path class="mcp" d="M150 200H250M315 230V320"/>
+      </g>
+      <path id="flow" fill="none" stroke="#ff5c8a" stroke-width="5" marker-end="url(#tip)"/>
+      <path id="flow2" fill="none" stroke="#ff5c8a" stroke-width="5" marker-end="url(#tip)"/>
+      <g font-size="17" font-weight="600" text-anchor="middle" fill="#0a2540">
+        <rect x="20" y="20" width="130" height="60" rx="30" fill="#fff"/><text x="85" y="56">Tú</text>
+        <rect x="250" y="20" width="130" height="60" rx="8" fill="#fff"/><text x="315" y="47">Modelo</text><text x="315" y="67" font-size="12.5" font-weight="400">Claude, GPT…</text>
+        <rect x="20" y="170" width="130" height="60" rx="8" fill="#fff"/><text x="85" y="197">App de IA</text><text x="85" y="217" font-size="12.5" font-weight="400">Claude Code, Cursor…</text>
+        <g class="mcp">
+          <rect x="250" y="170" width="130" height="60" rx="8" fill="#8fd3ff"/><text x="315" y="206">Servidor</text>
+          <text x="200" y="224" fill="#fff">MCP</text>
+        </g>
+        <g>
+          <path d="M250 332v44c0 16 130 16 130 0v-44" fill="#8fd3ff"/><ellipse cx="315" cy="332" rx="65" ry="12" fill="#c7e9ff"/><text x="315" y="369">Tus gastos</text>
+        </g>
+      </g>
+      <g font-size="16" fill="#fff"><text id="say1" x="20" y="335"></text><text id="say2" x="20" y="358"></text></g>
+    </svg>
+    <div>
+      <div class="modes">
+        <button id="without" aria-pressed="false">Sin MCP</button>
+        <button id="with" aria-pressed="true">Con MCP</button>
+      </div>
+      <ol class="steps" id="steps-without" hidden>
+        <li><button>1. Escribes tu pregunta en la aplicación de IA, por ejemplo Claude Code o Cursor.</button></li>
+        <li><button>2. La aplicación pasa al modelo tu pregunta, y nada más.</button></li>
+        <li><button>3. El modelo no puede ver tus gastos: te lo dice o, peor, se inventa la respuesta.</button></li>
+      </ol>
+      <ol class="steps" id="steps-with">
+        <li><button>1. Escribes tu pregunta en la aplicación de IA, por ejemplo Claude Code o Cursor.</button></li>
+        <li><button>2. La aplicación pasa al modelo tu pregunta y la lista de <i>tools</i>: lo que el servidor sabe hacer.</button></li>
+        <li><button>3. El modelo elige una tool y pide usarla.</button></li>
+        <li><button>4. La aplicación transmite la petición al servidor.</button></li>
+        <li><button>5. El servidor consulta los datos y devuelve el resultado.</button></li>
+        <li><button>6. El modelo redacta la respuesta y la aplicación te la muestra.</button></li>
+      </ol>
+      <button id="next">Siguiente paso</button>
+    </div>
+  </div>
+</header>
+
+<section class="sky">
+  <div class="split">
+    <div>
+      <h2>Un enchufe común para todas las aplicaciones</h2>
+      <p>La documentación oficial lo compara con el <b>USB-C</b>: un mismo conector para aparatos distintos.</p>
+      <p>Sin un estándar, conectar 3 aplicaciones de IA con 4 sistemas puede exigir 12 integraciones a medida. Con MCP, cada sistema necesita un servidor, y sirve para cualquier aplicación compatible.</p>
+      <p>Un servidor es un programa que ofrece unas funciones concretas. Puede estar en tu ordenador, como el de este repositorio, o en internet.</p>
+      <p class="source">Fuentes: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">introducción</a> y <a href="https://modelcontextprotocol.io/docs/learn/architecture">arquitectura</a> de MCP.</p>
+    </div>
+    <svg viewBox="0 0 400 330" role="img" aria-label="Sin estándar hay 12 conexiones distintas entre 3 aplicaciones y 4 sistemas. Con MCP, todos se conectan a un estándar común.">
+      <g id="mesh" stroke="#0a2540" stroke-width="2"></g>
+      <g font-size="17" font-weight="600" text-anchor="middle" fill="#0a2540">
+        <text x="90" y="24">Sin estándar</text><text x="310" y="24">Con MCP</text>
+        <rect x="222" y="154" width="176" height="42" rx="21"/><text x="310" y="181" fill="#fff">MCP</text>
+        <text x="200" y="58" font-size="15">Aplicaciones</text><text x="200" y="318" font-size="15">Sistemas</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2>Qué posibilidades ofrece</h2>
+  <div class="three">
+    <div><h3>Consultar</h3><p>Responder con información actual y tuya: «¿En qué gasté más este mes?». Una empresa puede conectar sus bases de datos a un chat.</p></div>
+    <div><h3>Actuar</h3><p>Hacer cambios, no solo describirlos: «Añade la comida de hoy, 12 €». También crear una cita o enviar un mensaje, si hay un servidor que lo permita.</p></div>
+    <div><h3>Combinar</h3><p>Usar varios servidores en una misma petición: «Mira qué reuniones tengo mañana y créame en Notion una nota para preparar cada una». La IA consulta un servidor y usa el resultado en el otro.</p></div>
+  </div>
+  <p><span>Las <b>tools</b> son lo más habitual, y es el modelo quien decide cuándo usarlas. Un servidor también puede ofrecer <b>resources</b> (información de consulta que gestiona la aplicación) y <b>prompts</b> (plantillas de instrucciones que eliges tú). El de este repositorio solo ofrece tools.</span></p>
+  <p class="source">Fuentes: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">ejemplos de uso</a> y <a href="https://modelcontextprotocol.io/docs/learn/server-concepts">qué ofrece un servidor</a>.</p>
+</section>
+
+<section class="deep">
+  <h2>Qué conviene tener presente</h2>
+  <div class="three two">
+    <div><h3>La IA solo puede hacer lo que el servidor ofrece</h3><p>El servidor de gastos permite consultarlos, añadirlos y borrarlos de uno en uno. No tiene ninguna tool para modificarlos, así que la IA no puede pedírselo.</p></div>
+    <div><h3>Lee antes de aceptar</h3><p>Muchas aplicaciones te piden permiso antes de usar una tool, pero depende de cada una y de cómo la configures. Fíjate sobre todo en las que cambian o borran datos, y conecta solo servidores de confianza.</p></div>
+    <div><h3>Tus datos llegan al modelo</h3><p>Lo que devuelve el servidor se envía al modelo, que normalmente funciona en los sistemas de otra empresa, como Anthropic u OpenAI. Antes de conectar datos del trabajo, comprueba que está permitido.</p></div>
+    <div><h3>La IA puede equivocarse</h3><p>Con datos reales acierta más, pero puede elegir mal la tool o interpretar mal el resultado. Comprueba lo importante.</p></div>
+  </div>
+  <p class="source">Fuente: <a href="https://modelcontextprotocol.io/specification/latest">especificación de MCP</a>, apartado de seguridad y confianza.</p>
+</section>
+
+<section>
+  <h2>Compruébalo sin mirar arriba</h2>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<footer class="sky">
+  <h2>Ahora, pruébalo</h2>
+  <p>Haz la <a href="https://github.com/didac-garcia/ai-mcp-example#5-demo-antes-y-después-de-conectar-el-mcp">demo del repositorio</a>: las mismas preguntas, sin el servidor y con él. Después piensa qué consulta o tarea de tu trabajo te gustaría pedir así.</p>
+  <p>Si tienes dudas, abre este repositorio con Claude Code o Cursor y pregúntale a la IA. Puede leer el código y explicártelo sin tecnicismos. Por ejemplo: «¿Qué hace este servidor cuando pregunto por mis gastos?».</p>
+  <p class="source">Un matiz de vocabulario: la documentación oficial llama <i>host</i> a la aplicación de IA y <i>cliente</i> a la parte de ella que habla con cada servidor. En el README, «cliente» es la aplicación entera.</p>
+</footer>
+
+<script>
+// Test de respuesta inmediata. Cada pregunta: { q, options, answer (índice), why }
+function renderQuiz(root, questions) {
+  for (const { q, options, answer, why } of questions) {
+    const box = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = q;
+    const feedback = document.createElement("output");
+    box.append(legend);
+    options.forEach((text, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      button.onclick = () => {
+        const ok = i === answer;
+        button.className = ok ? "right" : "wrong";
+        feedback.textContent = ok ? `Correcto. ${why}` : "No es esa. Prueba otra vez.";
+      };
+      box.append(button);
+    });
+    box.append(feedback);
+    root.append(box);
+  }
+}
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // Por paso: flecha, segunda flecha y texto en dos líneas
+  const flows = {
+    without: [
+      ["M85 80V166", "", "«¿En qué gasté más", "este mes?»"],
+      ["M150 170L247 83", "", "Solo tu pregunta", ""],
+      ["M250 80L153 167", "M85 170V84", "«No tengo acceso", "a tus gastos»"],
+    ],
+    with: [
+      ["M85 80V166", "", "«¿En qué gasté más", "este mes?»"],
+      ["M150 170L247 83", "", "Tu pregunta", "+ lista de tools"],
+      ["M250 80L153 167", "", "«Necesito el resumen", "por categoría»"],
+      ["M150 200H246", "", "Petición: resumen", "por categoría"],
+      ["M315 320V234", "M250 200H154", "Resultado:", "hogar, 850 €"],
+      ["M250 80L153 167", "M85 170V84", "«En lo que más,", "en casa: 850 €»"],
+    ],
+  };
+  const modes = Object.keys(flows);
+  let mode = "with", now = 0;
+
+  const draw = () => {
+    const [a, b, t1, t2] = flows[mode][now];
+    $("flow").setAttribute("d", a);
+    $("flow2").setAttribute("d", b);
+    $("say1").textContent = t1;
+    $("say2").textContent = t2;
+    document.querySelectorAll("#map .mcp").forEach(e => e.setAttribute("visibility", mode === "with" ? "visible" : "hidden"));
+    for (const m of modes) {
+      $(m).setAttribute("aria-pressed", m === mode);
+      $("steps-" + m).hidden = m !== mode;
+    }
+    $("steps-" + mode).querySelectorAll("button").forEach((e, i) => i === now ? e.setAttribute("aria-current", "step") : e.removeAttribute("aria-current"));
+    $("next").textContent = now === flows[mode].length - 1 ? "Volver a empezar" : "Siguiente paso";
+  };
+  for (const m of modes) {
+    $(m).onclick = () => { mode = m; now = 0; draw(); };
+    $("steps-" + m).querySelectorAll("button").forEach((e, i) => e.onclick = () => { now = i; draw(); });
+  }
+  $("next").onclick = () => { now = (now + 1) % flows[mode].length; draw(); };
+  draw();
+
+  const apps = [40, 90, 140], systems = [21, 67, 113, 159];
+  const line = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  const dots = dx => apps.map(x => `<circle cx="${x + dx}" cy="85" r="12" fill="#fff"/>`).join("")
+    + systems.map(x => `<rect x="${x + dx - 12}" y="265" width="24" height="24" rx="4" fill="#fff"/>`).join("");
+  $("mesh").innerHTML = apps.map(a => systems.map(s => line(a, 85, s, 270)).join("")).join("")
+    + apps.map(a => line(a + 220, 85, a + 220, 160)).join("") + systems.map(s => line(s + 220, 190, s + 220, 270)).join("")
+    + dots(0) + dots(220);
+
+  renderQuiz($("quiz"), [
+    { q: "Preguntas en qué has gastado más. ¿Quién lee tus gastos guardados?", options: ["El modelo", "La aplicación", "El servidor"], answer: 2,
+      why: "El modelo y la aplicación solo reciben lo que el servidor devuelve." },
+    { q: "¿Quién decide qué tool conviene para responder?", options: ["El servidor", "El modelo", "El usuario"], answer: 1,
+      why: "Elige a partir de tu pregunta y de la descripción de cada tool." },
+    { q: "Tu equipo tiene un servidor MCP y cambia de aplicación de IA por otra compatible. ¿Qué pasa con el servidor?", options: ["Hay que reescribirlo", "Deja de funcionar", "Puede seguir usándose"], answer: 2,
+      why: "Esa es la ventaja de un estándar: solo hay que conectarlo a la nueva aplicación." },
+    { q: "Pides borrar todos los gastos de ocio, pero la única tool de borrado elimina un gasto cada vez. ¿Qué puede hacer la IA con este servidor?", options: ["Borrarlos uno a uno", "Vaciar el fichero entero", "Crear una tool nueva"], answer: 0,
+      why: "Puede encadenar varias llamadas, pero no salirse de lo que ofrecen las tools." },
+  ]);
+}
+</script>
+</body>
+</html>
