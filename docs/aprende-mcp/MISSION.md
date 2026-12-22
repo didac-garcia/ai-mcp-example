@@ -1,7 +1,7 @@
 # Misión: entender qué es MCP
 
 ## Por qué
-Que cualquier persona, aunque no programe, entienda qué es MCP, cómo funciona y qué posibilidades ofrece, para reconocer cuándo podría servirle. Este repositorio es la demostración práctica.
+Que quien programa pero no conoce la IA entienda qué es MCP, cómo funciona y qué posibilidades ofrece, para reconocer cuándo podría servirle. Este repositorio es la demostración práctica.
 
 ## Se habrá conseguido cuando los lectores
 - Expliquen con sus palabras qué papel tienen la aplicación, el modelo, el servidor y los datos.
@@ -9,7 +9,7 @@ Que cualquier persona, aunque no programe, entienda qué es MCP, cómo funciona 
 - Propongan un uso de MCP en su trabajo o en su día a día.
 
 ## Condiciones
-- En castellano, breve y sin conocimientos de programación.
+- En castellano, breve y sin dar por sabido nada de IA.
 - Se apoya en el ejemplo de los gastos de este repositorio.
 
 ## Fuera de alcance
