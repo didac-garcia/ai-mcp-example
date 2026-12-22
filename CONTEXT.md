@@ -24,6 +24,10 @@ _Evitar_: fecha de registro
 Intervalo de días que incluye ambos extremos y que sirve para seleccionar gastos.
 _Evitar_: periodo
 
+**Total de categoría** (`CategoryTotal`):
+Suma de los importes y número de gastos de una categoría dentro de un rango de fechas.
+_Evitar_: subtotal
+
 **Resumen por categoría** (`CategorySummary`):
-Total de los importes de cada categoría dentro de un rango de fechas.
+Los totales de categoría de un rango de fechas, junto con el total general de ese rango.
 _Evitar_: informe, estadística

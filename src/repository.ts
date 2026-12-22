@@ -38,7 +38,7 @@ export class ExpenseRepository {
   }
 
   /** Returns the deleted expense, or undefined if no expense has that id. */
-  async remove(id: string): Promise<Expense | undefined> {
+  async delete(id: string): Promise<Expense | undefined> {
     const expenses = await this.getAll();
     const expense = expenses.find((candidate) => candidate.id === id);
     if (expense === undefined) return undefined;

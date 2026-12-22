@@ -8,6 +8,7 @@ import {
   currentMonth,
   eurosToCents,
   filterExpenses,
+  sortNewestFirst,
   summarizeByCategory,
   toIsoDate,
   type Expense,
@@ -62,7 +63,7 @@ export function createServer({ repository, now }: ServerDependencies): McpServer
       annotations: { readOnlyHint: true },
     },
     async (filter) => {
-      const expenses = filterExpenses(await repository.getAll(), filter);
+      const expenses = sortNewestFirst(filterExpenses(await repository.getAll(), filter));
       return success({ expenses: expenses.map(toExpenseOutput) });
     },
   );
@@ -145,7 +146,7 @@ export function createServer({ repository, now }: ServerDependencies): McpServer
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
     },
     async ({ id }) => {
-      const expense = await repository.remove(id);
+      const expense = await repository.delete(id);
       if (expense === undefined) {
         return failure(`No expense found with id '${id}'. Use ${TOOL_NAMES.listExpenses} to see the existing ids.`);
       }

@@ -65,14 +65,16 @@ export function currentMonth(today: Date): DateRange {
 
 // ISO dates compare correctly as plain strings.
 export function filterExpenses(expenses: readonly Expense[], filter: ExpenseFilter): Expense[] {
-  return expenses
-    .filter(
-      (expense) =>
-        (filter.from === undefined || expense.date >= filter.from) &&
-        (filter.to === undefined || expense.date <= filter.to) &&
-        (filter.category === undefined || expense.category === filter.category),
-    )
-    .sort((a, b) => b.date.localeCompare(a.date));
+  return expenses.filter(
+    (expense) =>
+      (filter.from === undefined || expense.date >= filter.from) &&
+      (filter.to === undefined || expense.date <= filter.to) &&
+      (filter.category === undefined || expense.category === filter.category),
+  );
+}
+
+export function sortNewestFirst(expenses: readonly Expense[]): Expense[] {
+  return expenses.toSorted((a, b) => b.date.localeCompare(a.date));
 }
 
 export function summarizeByCategory(expenses: readonly Expense[], range: DateRange): CategorySummary {

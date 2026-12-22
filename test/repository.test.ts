@@ -34,18 +34,18 @@ describe("ExpenseRepository", () => {
     expect(await new ExpenseRepository(filePath).getAll()).toEqual([added]);
   });
 
-  it("removes an expense by id and returns it", async () => {
+  it("deletes an expense by id and returns it", async () => {
     const lunch = await repository.add(LUNCH);
     const dinner = await repository.add({ ...LUNCH, description: "Dinner" });
 
-    expect(await repository.remove(lunch.id)).toEqual(lunch);
+    expect(await repository.delete(lunch.id)).toEqual(lunch);
     expect(await repository.getAll()).toEqual([dinner]);
   });
 
-  it("returns undefined when removing an id that does not exist", async () => {
+  it("returns undefined when deleting an id that does not exist", async () => {
     await repository.add(LUNCH);
 
-    expect(await repository.remove(crypto.randomUUID())).toBeUndefined();
+    expect(await repository.delete(crypto.randomUUID())).toBeUndefined();
     expect(await repository.getAll()).toHaveLength(1);
   });
 
