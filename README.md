@@ -6,25 +6,19 @@ Servidor MCP de ejemplo, escrito en TypeScript, para aprender qué es el **Model
 
 > **¿Solo quieres entender la idea?** Empieza por la [web de este proyecto](https://didac-garcia.github.io/ai-mcp-example/), sin instalar nada:
 >
-> - [Qué es MCP](https://didac-garcia.github.io/ai-mcp-example/aprende-mcp/lessons/0001-que-es-mcp.html): una lección breve e interactiva, sin detalles técnicos.
-> - [Una tool MCP por dentro](https://didac-garcia.github.io/ai-mcp-example/una-tool-por-dentro.html): si programas, qué defines al crear una tool.
+> - [Qué es MCP](https://didac-garcia.github.io/ai-mcp-example/aprende-mcp/lessons/0001-que-es-mcp.html): la idea general, en una lección breve e interactiva.
+> - [Una tool MCP por dentro](https://didac-garcia.github.io/ai-mcp-example/una-tool-por-dentro.html): los detalles técnicos de una tool (descripción, contrato e implementación).
 
-Un modelo de lenguaje solo sabe lo que aprendió al entrenarse y lo que le escribes en el chat: no puede ver tus datos ni hacer nada en tus sistemas. **MCP** es un protocolo estándar que conecta la IA con programas que sí pueden hacerlo.
-
-Intervienen tres piezas:
-
-- **Aplicación**: el programa de IA que usas (Claude Code, Cursor, Claude Desktop). Arranca el servidor y hace de intermediario entre él y el modelo.
-- **Servidor**: un programa pequeño, como este, que sabe hacer unas pocas cosas concretas. Aquí, consultar y modificar tus gastos.
-- **Tools**: cada una de esas cosas. Tienen un nombre, una descripción y unos parámetros, que el modelo lee para decidir cuál usar.
+**MCP** es un protocolo estándar que conecta la IA con programas, llamados **servidores**, que le dan acceso a datos y acciones. Cada servidor ofrece unas funciones concretas, las **tools**; las de este sirven para consultar, añadir y borrar tus gastos.
 
 Por ejemplo, si preguntas «¿En qué gasté más este mes?»:
 
-1. La aplicación envía al modelo tu pregunta y la lista de tools disponibles.
+1. La **aplicación** de IA que usas (Claude Code, Cursor, Claude Desktop) envía al modelo tu pregunta y la lista de tools, cada una con su nombre, su descripción y sus parámetros.
 2. El modelo decide que necesita `summary_by_category` y pide usarla.
 3. La aplicación llama a esa tool en el servidor, que lee los gastos y devuelve el total por categoría.
-4. El modelo recibe esos datos y te responde: «En casa, 850 €».
+4. El modelo recibe esos datos y te responde: «En la categoría hogar: 850 €».
 
-Con MCP, el modelo no toca tus datos directamente: solo puede pedir lo que ofrecen las tools. Este servidor ofrece cuatro:
+Este servidor ofrece cuatro tools:
 
 | Tool | Qué hace |
 |---|---|
@@ -33,9 +27,7 @@ Con MCP, el modelo no toca tus datos directamente: solo puede pedir lo que ofrec
 | `add_expense` | Registra un gasto (`amount` en euros, `category`, `description`, `date` opcional: por defecto, hoy). |
 | `delete_expense` | Borra un gasto por su `id`. |
 
-Las categorías son `food`, `transport`, `leisure`, `home`, `health` y `other`. El vocabulario del dominio está en [CONTEXT.md](CONTEXT.md).
-
-**Detalles técnicos**: la documentación de MCP llama *host* a la aplicación y *cliente* a la parte de ella que habla con cada servidor. La aplicación y el servidor se comunican por **stdio** (la entrada y la salida estándar del proceso) con mensajes en formato JSON-RPC. MCP también define los **resources**, datos de solo lectura que normalmente adjunta el usuario o la aplicación, pero este servidor no ofrece ninguno.
+Las categorías son `food`, `transport`, `leisure`, `home`, `health` y `other`. El vocabulario del dominio está en [CONTEXT.md](CONTEXT.md), y los detalles del protocolo, en [Estructura del código](docs/estructura-del-codigo.md#cómo-se-comunica-con-la-aplicación).
 
 ## 2. Instalación y compilación
 
@@ -139,4 +131,4 @@ Haz estas preguntas **primero sin el servidor conectado** y después con él. Si
 ## Para seguir
 
 - [Ejercicio: añadir una tool nueva](docs/ejercicio-nueva-tool.md): crea `top_expenses` paso a paso, desde la lógica hasta usarla con la IA.
-- [Estructura del código](docs/estructura-del-codigo.md): qué hace cada fichero, las decisiones de diseño y cómo se evita que la IA lea los gastos sin pasar por el servidor.
+- [Estructura del código](docs/estructura-del-codigo.md): qué hace cada fichero, cómo se comunica el servidor con la aplicación, las decisiones de diseño y cómo se evita que la IA lea los gastos sin pasar por el servidor.
