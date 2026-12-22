@@ -24,7 +24,7 @@ Decisiones de diseño que conviene conocer:
 - **Los importes se guardan en céntimos enteros** para que las sumas sean exactas; las tools trabajan en euros. Ver [docs/adr/0001-importes-en-centimos-enteros.md](adr/0001-importes-en-centimos-enteros.md).
 - **«Hoy» y «mes en curso» usan la hora local** del ordenador donde corre el servidor.
 - **Escritura atómica**: se escribe un fichero temporal y se renombra, así un corte nunca deja el JSON a medias.
-- **Limitación conocida**: cada cliente arranca su propio proceso. Si dos clientes escriben a la vez, el último puede sobrescribir el cambio del otro. Para un ejemplo didáctico no compensa añadir bloqueos entre procesos.
+- **Limitación conocida**: cada aplicación arranca su propio proceso. Si dos aplicaciones escriben a la vez, el último puede sobrescribir el cambio del otro. Para un ejemplo didáctico no compensa añadir bloqueos entre procesos.
 
 ## Si el servidor no está disponible
 

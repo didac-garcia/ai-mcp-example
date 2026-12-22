@@ -1,0 +1,4 @@
+# GitHub Pages publishes this folder. The Markdown files are meant to be read on GitHub, where their links work.
+exclude:
+  - "*.md"
+  - "**/*.md"
