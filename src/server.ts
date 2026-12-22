@@ -14,6 +14,13 @@ import {
 } from "./domain.js";
 import type { ExpenseRepository } from "./repository.js";
 
+const TOOL_NAMES = {
+  listExpenses: "list_expenses",
+  summaryByCategory: "summary_by_category",
+  addExpense: "add_expense",
+  deleteExpense: "delete_expense",
+} as const;
+
 export interface ServerDependencies {
   repository: ExpenseRepository;
   /** Injected so that "today" and "this month" are testable. */
@@ -41,7 +48,7 @@ export function createServer({ repository, now }: ServerDependencies): McpServer
   const server = new McpServer({ name: "expenses", version: "1.0.0" });
 
   server.registerTool(
-    "list_expenses",
+    TOOL_NAMES.listExpenses,
     {
       title: "List expenses",
       description:
@@ -61,7 +68,7 @@ export function createServer({ repository, now }: ServerDependencies): McpServer
   );
 
   server.registerTool(
-    "summary_by_category",
+    TOOL_NAMES.summaryByCategory,
     {
       title: "Summarize expenses by category",
       description:
@@ -100,7 +107,7 @@ export function createServer({ repository, now }: ServerDependencies): McpServer
   );
 
   server.registerTool(
-    "add_expense",
+    TOOL_NAMES.addExpense,
     {
       title: "Add an expense",
       description:
@@ -127,12 +134,12 @@ export function createServer({ repository, now }: ServerDependencies): McpServer
   );
 
   server.registerTool(
-    "delete_expense",
+    TOOL_NAMES.deleteExpense,
     {
       title: "Delete an expense",
       description:
         "Permanently deletes one expense by its id and returns the deleted expense. " +
-        "Use list_expenses first to find the id.",
+        `Use ${TOOL_NAMES.listExpenses} first to find the id.`,
       inputSchema: { id: z.uuid().describe("Id of the expense to delete") },
       outputSchema: { expense: ExpenseOutputSchema },
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
@@ -140,7 +147,7 @@ export function createServer({ repository, now }: ServerDependencies): McpServer
     async ({ id }) => {
       const expense = await repository.remove(id);
       if (expense === undefined) {
-        return failure(`No expense found with id '${id}'. Use list_expenses to see the existing ids.`);
+        return failure(`No expense found with id '${id}'. Use ${TOOL_NAMES.listExpenses} to see the existing ids.`);
       }
       return success({ expense: toExpenseOutput(expense) });
     },
