@@ -104,7 +104,7 @@ En JSON la barra invertida es un carácter especial, así que cada `\` de la rut
 
 Si el MCP falla, una IA con acceso a la carpeta podría buscar los gastos directamente en `data/expenses.json`, sin pasar por las tools ni por sus validaciones. El repositorio lo evita de dos formas:
 
-- **Reglas**: [.claude/settings.json](.claude/settings.json) deniega a Claude Code leer y editar ese fichero, y [.cursorignore](.cursorignore) lo oculta al agente de Cursor. Se aplican siempre, también con el servidor conectado, al que no le afectan.
+- **Reglas**: [.claude/settings.json](.claude/settings.json) deniega a Claude Code leer y editar ese fichero, y [.cursorignore](.cursorignore) lo oculta al agente de Cursor. Se aplican siempre, también con el servidor conectado, al que no le afectan. Además, Claude Code pide confirmación antes de ejecutar `npm run seed`, que sustituye todos los gastos por datos de ejemplo.
 - **Instrucciones**: [CLAUDE.md](CLAUDE.md) indica a la IA que avise y se detenga. Cursor las recibe a través de [.cursor/rules/expense-data.mdc](.cursor/rules/expense-data.mdc).
 
 Esto evita atajos, pero **no es una barrera de seguridad**: las reglas no cubren todo lo que puede hacer un script lanzado desde la terminal. Además, si cambias la ruta con `EXPENSES_DATA_PATH`, tienes que adaptar las reglas.
