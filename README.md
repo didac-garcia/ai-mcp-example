@@ -35,11 +35,13 @@ Al arrancar por primera vez, el servidor crea `data/expenses.json` con unos 25 g
 
 | Script | Para qué sirve |
 |---|---|
-| `npm run build` | Compila `src/` a `dist/`. |
-| `npm start` | Arranca el servidor (se queda esperando mensajes por stdio; no hace nada visible). |
+| `npm run build` | Compila `src/` a `dist/`. Repítelo cada vez que cambie el código: todo lo que arranca el servidor usa `dist/`. |
+| `npm start` | Arranca el servidor a mano, solo para comprobar que no da errores. Muestra un mensaje y se queda esperando; se cierra con `Ctrl+C`. |
 | `npm test` | Ejecuta los tests con Vitest. No tocan `data/expenses.json`. |
 | `npm run seed` | Regenera los datos de ejemplo. Útil para dejarlo todo como estaba después de una demo. |
 | `npm run inspector` | Abre el servidor en el MCP Inspector. |
+
+**Para usar el servidor con una IA no hace falta `npm start`**: cada cliente arranca su propio proceso (ver la [sección 4](#4-conectarlo-a-un-cliente)). Si cambias el código, compila y reconecta el servidor en el cliente.
 
 ## 3. Probarlo con el Inspector
 
