@@ -51,9 +51,9 @@ th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; borde
   <p><span>Un servidor MCP se parece a una API: ofrece un conjunto de operaciones, las <b>tools</b>. Pero en una API, un programador lee la documentación y escribe en el código a qué operación llamar. En MCP, <b>el modelo</b> lee la descripción de cada tool y decide cuál usar durante la conversación.</span></p>
   <p><span>Cada tool tiene tres piezas: una <b>descripción</b>, un <b>contrato</b> y una <b>implementación</b>.</span></p>
   <div class="modes">
-    <button data-mode="define" aria-pressed="true">Qué defines</button>
-    <button data-mode="call" aria-pressed="false">Una llamada</button>
-    <button data-mode="error" aria-pressed="false">¿Y si el dato es incorrecto?</button>
+    <button data-mode="define" aria-pressed="true">Las tres piezas</button>
+    <button data-mode="call" aria-pressed="false">Una llamada correcta</button>
+    <button data-mode="error" aria-pressed="false">Una llamada con un error</button>
   </div>
   <div class="split">
     <svg id="map" viewBox="0 0 480 430" role="img" aria-label="El modelo habla con la aplicación de IA, y la aplicación con el servidor. Cada tool del servidor tiene una descripción y un contrato, que son su parte pública, y una implementación, que el modelo no ve y es la única que accede a los gastos.">
