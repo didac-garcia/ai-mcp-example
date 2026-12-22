@@ -113,17 +113,6 @@ En JSON la barra invertida es un carácter especial, así que cada `\` de la rut
 
 > **Si usas fnm, nvm-windows u otro gestor de versiones de Node**, puede que Claude Desktop y Cursor no encuentren `node`, porque no arrancan desde tu terminal. En ese caso pon en `command` la ruta absoluta de `node.exe` (también con `\\`).
 
-### Si el servidor no está disponible
-
-Si el MCP falla, una IA con acceso a la carpeta podría buscar los gastos directamente en `data/expenses.json`, sin pasar por las tools ni por sus validaciones. El repositorio lo evita de dos formas:
-
-- **Reglas**: [.claude/settings.json](.claude/settings.json) deniega a Claude Code leer y editar ese fichero, y [.cursorignore](.cursorignore) lo oculta al agente de Cursor. Se aplican siempre, también con el servidor conectado, al que no le afectan. Además, Claude Code pide confirmación antes de ejecutar `npm run seed`, que sustituye todos los gastos por datos de ejemplo.
-- **Instrucciones**: [CLAUDE.md](CLAUDE.md) indica a la IA que avise y se detenga. Cursor las recibe a través de [.cursor/rules/expense-data.mdc](.cursor/rules/expense-data.mdc).
-
-Esto evita atajos, pero **no es una barrera de seguridad**: las reglas no cubren todo lo que puede hacer un script lanzado desde la terminal.
-
-El chat de Claude Desktop no lee estos ficheros. Tampoco accede a tu disco por defecto: si le das acceso a carpetas, deja fuera `data/`.
-
 ## 5. Demo: antes y después de conectar el MCP
 
 Haz estas preguntas **primero sin el servidor conectado** y después con él. Si ya lo has conectado, desactívalo antes: en Claude Code, desde `/mcp`; en Cursor, desde **Settings → MCP**.
@@ -142,45 +131,7 @@ Haz estas preguntas **primero sin el servidor conectado** y después con él. Si
 - En la pregunta 4 primero busca el `id` con `list_expenses`. Además, `delete_expense` está marcada como destructiva (`destructiveHint`), y los clientes pueden usar esa marca para pedir confirmación antes de ejecutarla.
 - Los datos cambian de verdad: abre `data/expenses.json` para comprobarlo. Al terminar, puedes volver a los datos de ejemplo con `npm run seed`, pero perderás todos los gastos que hayas registrado.
 
-## 6. Ejercicio: añadir una tool nueva
+## Para seguir
 
-Vamos a añadir `top_expenses`, que devuelve los N gastos más altos de un rango de fechas.
-
-1. **Lógica de dominio.** En [src/domain.ts](src/domain.ts), añade una función pura que reciba los gastos, el rango y N, y devuelva los N gastos de mayor importe. No debe saber nada de MCP ni de ficheros.
-2. **Test.** En [test/domain.test.ts](test/domain.test.ts), prueba la función: orden, límite N y rango vacío. Ejecuta `npm test`.
-3. **Registrar la tool.** Crea `src/tools/top-expenses.ts` con una función `registerTopExpenses`, copiando la estructura de [src/tools/list-expenses.ts](src/tools/list-expenses.ts), y llámala desde `createServer`, en [src/server.ts](src/server.ts):
-   - **Nombre**: añádelo a `TOOL_NAMES`, en [src/tools/names.ts](src/tools/names.ts), y úsalo desde ahí. En minúsculas y con `_`. La especificación solo admite letras ASCII, dígitos, `_`, `-` y `.` (nada de `ñ` ni tildes).
-   - **`description`**: escrita para el modelo. Di qué hace, qué devuelve y cuándo usarla. Es lo que más influye en que el modelo la use bien.
-   - **`inputSchema`**: con zod, con `.describe()` en cada parámetro (por ejemplo, `limit: z.int().min(1).max(20).default(5)`).
-   - **`outputSchema`** y **`annotations`** (`readOnlyHint: true`, porque solo lee).
-   - **Handler**: lee los gastos con `repository.getAll()`, llama a tu función y devuelve `success({ ... })`, con importes en euros (`toExpenseOutput`).
-4. **Probar.** `npm run build` y `npm run inspector`: la tool nueva debe aparecer en la lista. Llámala con argumentos válidos y con otros que no lo sean.
-5. **Usarla.** Reinicia el cliente (o reconecta el servidor desde `/mcp` en Claude Code) y pregunta: «¿Cuáles han sido mis 3 gastos más caros este mes?».
-
-## Estructura del código
-
-```
-src/
-  index.ts        Punto de entrada: crea los datos de ejemplo si faltan y conecta el transporte stdio
-  server.ts       Crea el servidor MCP y registra las tools
-  tools/          Un fichero por tool (descripción, esquemas y handler), más lo que comparten:
-    names.ts         Nombres de las tools
-    schemas.ts       Esquemas comunes y conversión de un gasto a euros
-    money.ts         Conversión entre euros y céntimos
-    results.ts       Respuestas de éxito y de error
-    dependencies.ts  Lo que las tools reciben: el repositorio y la fecha actual
-  domain.ts       Modelo de datos y lógica pura: filtros, orden, resumen y fechas
-  repository.ts   Acceso al fichero JSON, con escritura atómica
-  sample-data.ts  Datos de ejemplo
-  seed.ts         Script de `npm run seed`
-  config.ts       Ruta del fichero de datos
-test/             Tests de dominio, conversión de importes, repositorio y servidor
-```
-
-Decisiones de diseño que conviene conocer:
-
-- **stdout está reservado para el protocolo.** Con stdio, cualquier `console.log` corrompería los mensajes JSON-RPC; los logs van a stderr con `console.error`.
-- **Los importes se guardan en céntimos enteros** para que las sumas sean exactas; las tools trabajan en euros. Ver [docs/adr/0001-importes-en-centimos-enteros.md](docs/adr/0001-importes-en-centimos-enteros.md).
-- **«Hoy» y «mes en curso» usan la hora local** del ordenador donde corre el servidor.
-- **Escritura atómica**: se escribe un fichero temporal y se renombra, así un corte nunca deja el JSON a medias.
-- **Limitación conocida**: cada cliente arranca su propio proceso. Si dos clientes escriben a la vez, el último puede sobrescribir el cambio del otro. Para un ejemplo didáctico no compensa añadir bloqueos entre procesos.
+- [Ejercicio: añadir una tool nueva](docs/ejercicio-nueva-tool.md): crea `top_expenses` paso a paso, desde la lógica hasta usarla con la IA.
+- [Estructura del código](docs/estructura-del-codigo.md): qué hace cada fichero, las decisiones de diseño y cómo se evita que la IA lea los gastos sin pasar por el servidor.
