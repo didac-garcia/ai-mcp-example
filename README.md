@@ -6,8 +6,8 @@ Servidor MCP de ejemplo, escrito en TypeScript, para aprender qué es el **Model
 
 > **¿Solo quieres entender la idea?** Empieza por la [web de este proyecto](https://didac-garcia.github.io/ai-mcp-example/), sin instalar nada:
 >
-> - [Qué es MCP](https://didac-garcia.github.io/ai-mcp-example/aprende-mcp/lessons/0001-que-es-mcp.html): una lección breve e interactiva, sin detalles técnicos.
-> - [Una tool MCP por dentro](https://didac-garcia.github.io/ai-mcp-example/una-tool-por-dentro.html): si programas, qué defines al crear una tool.
+> - [Qué es MCP](https://didac-garcia.github.io/ai-mcp-example/aprende-mcp/lessons/0001-que-es-mcp.html): la idea general, en una lección breve e interactiva.
+> - [Una tool MCP por dentro](https://didac-garcia.github.io/ai-mcp-example/una-tool-por-dentro.html): los detalles técnicos de una tool (descripción, contrato e implementación).
 
 **MCP** es un protocolo estándar que conecta la IA con programas, llamados **servidores**, que le dan acceso a datos y acciones. Cada servidor ofrece unas funciones concretas, las **tools**; las de este sirven para consultar, añadir y borrar tus gastos.
 
