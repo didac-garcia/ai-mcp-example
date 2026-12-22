@@ -1,7 +1,8 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { CategorySchema, IsoDateSchema, eurosToCents, toIsoDate } from "../domain.js";
+import { CategorySchema, IsoDateSchema, toIsoDate } from "../domain.js";
 import type { ToolDependencies } from "./dependencies.js";
+import { eurosToCents } from "./money.js";
 import { TOOL_NAMES } from "./names.js";
 import { success } from "./results.js";
 import { ExpenseOutputSchema, toExpenseOutput } from "./schemas.js";

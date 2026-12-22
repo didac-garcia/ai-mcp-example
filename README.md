@@ -151,14 +151,15 @@ src/
   tools/          Un fichero por tool (descripción, esquemas y handler), más lo que comparten:
     names.ts         Nombres de las tools
     schemas.ts       Esquemas comunes y conversión de un gasto a euros
+    money.ts         Conversión entre euros y céntimos
     results.ts       Respuestas de éxito y de error
     dependencies.ts  Lo que las tools reciben: el repositorio y la fecha actual
-  domain.ts       Modelo de datos y lógica pura: filtros, orden, resumen, fechas y dinero
+  domain.ts       Modelo de datos y lógica pura: filtros, orden, resumen y fechas
   repository.ts   Acceso al fichero JSON, con escritura atómica
   sample-data.ts  Datos de ejemplo
   seed.ts         Script de `npm run seed`
   config.ts       Ruta del fichero de datos
-test/             Tests de dominio, repositorio y servidor
+test/             Tests de dominio, conversión de importes, repositorio y servidor
 ```
 
 Decisiones de diseño que conviene conocer:
