@@ -36,6 +36,7 @@ figcaption { font-size: 14px; opacity: .85; margin-bottom: 6px; }
 pre { margin: 0; padding: 14px 16px; background: var(--deep); border-radius: 6px; font: 14px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid #0a254055; }
+.after { margin-block: 24px 0; }
 #map .off { opacity: .3; }
 #map .on { stroke: var(--pink); stroke-width: 4; }
 @media (max-width: 680px) {
@@ -85,17 +86,18 @@ th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; borde
 </header>
 
 <section class="sky">
-  <h2>Como una API, pero la lee un modelo</h2>
+  <h2>Qué cambia respecto a una API</h2>
   <table>
     <thead><tr><td></td><th scope="col">API web</th><th scope="col">Servidor MCP</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Qué ofrece</th><td>Endpoints</td><td>Tools</td></tr>
-      <tr><th scope="row">Quién lee la documentación</th><td>Una persona, mientras programa</td><td>El modelo, mientras conversa contigo</td></tr>
-      <tr><th scope="row">Quién decide a qué llamar</th><td>El código que esa persona escribió</td><td>El modelo, según lo que le pidas</td></tr>
+      <tr><th scope="row">Operaciones</th><td>Endpoints</td><td>Tools</td></tr>
+      <tr><th scope="row">Descripción</th><td>Documentación para programadores</td><td>Texto para el modelo</td></tr>
       <tr><th scope="row">Contrato</th><td>Por ejemplo, OpenAPI</td><td>JSON Schema</td></tr>
-      <tr><th scope="row">Implementación</th><td>Tu código</td><td>Tu código, que puede llamar a una API que ya tengas</td></tr>
+      <tr><th scope="row">Implementación</th><td>Tu código</td><td>Tu código</td></tr>
+      <tr><th scope="row">Quién elige la operación</th><td>El programador, al escribir el código</td><td>El modelo, durante la conversación</td></tr>
     </tbody>
   </table>
+  <p class="after"><span><b>¿Ya tienes una API?</b> No hace falta sustituirla: la implementación de una tool puede llamarla.</span></p>
 </section>
 
 <section class="deep">
