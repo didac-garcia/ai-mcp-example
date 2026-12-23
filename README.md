@@ -110,18 +110,16 @@ En JSON la barra invertida es un carácter especial, así que cada `\` de la rut
 
 > **Si usas fnm, nvm-windows u otro gestor de versiones de Node**, puede que Claude Desktop y Cursor no encuentren `node`, porque no arrancan desde tu terminal. En ese caso pon en `command` la ruta absoluta de `node.exe` (también con `\\`).
 
-## 5. Demo: antes y después de conectar el MCP
+## 5. Pruébalo con tu IA
 
-Haz estas preguntas **primero sin el servidor conectado** y después con él. Si ya lo has conectado, desactívalo antes: en Claude Code, desde `/mcp`; en Cursor, desde **Settings → MCP**.
+Con el servidor conectado, haz estas preguntas:
 
 1. «¿En qué gasté más este mes?»
 2. «Añade la comida de hoy, 12 €, y dime cuánto llevo en comida este mes.»
 3. «Enséñame los gastos de transporte de los últimos dos meses.»
 4. «Borra el gasto de la donación.»
 
-**Sin MCP**, la IA solo puede decir que no tiene acceso a tus gastos, o inventarse una respuesta.
-
-**Con MCP**, fíjate en que:
+Fíjate en que:
 
 - La IA elige sola la tool adecuada a partir de su descripción, y en la pregunta 2 encadena dos (`add_expense` y después `summary_by_category`).
 - Traduce lenguaje natural a argumentos: «comida» pasa a `category: "food"`; «los últimos dos meses», a fechas concretas.
