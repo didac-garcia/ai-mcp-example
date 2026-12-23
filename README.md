@@ -77,6 +77,8 @@ Se abre una página en el navegador. Pulsa **Connect** y, en la pestaña **Tools
 
 ## 4. Conectarlo a una aplicación
 
+Sigue **solo las instrucciones de la aplicación que uses**: [Claude Code](#claude-code), [Cursor](#cursor) o [Claude Desktop](#claude-desktop). No hace falta configurar las tres.
+
 Todas las aplicaciones hacen lo mismo: ejecutan `node <repo>\dist\index.js`. Compila (`npm run build`) antes de conectar.
 
 ### Claude Code
