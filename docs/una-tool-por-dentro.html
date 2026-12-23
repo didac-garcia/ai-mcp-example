@@ -39,6 +39,9 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid #0a254055; }
 .more { margin-block: 10px 0; }
 .after { margin-block: 24px 0; }
+footer ul { margin-block: 0 24px; padding-left: 24px; }
+.sky .cta { display: inline-block; margin-bottom: 10px; padding: 14px 24px; border-radius: 8px; background: var(--bg); color: #fff; font-weight: 600; text-decoration: none; }
+.sky .cta:hover { background: var(--deep); }
 #map .off { opacity: .3; }
 #map .on { stroke: var(--pink); stroke-width: 4; }
 @media (max-width: 680px) {
@@ -112,9 +115,15 @@ th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; borde
 </section>
 
 <footer class="sky">
-  <h2>Ahora, pruébalo</h2>
-  <p>Haz la <a href="https://github.com/didac-garcia/ai-mcp-example#5-demo-antes-y-después-de-conectar-el-mcp">demo del repositorio</a>: las mismas preguntas, sin el servidor y con él.</p>
-  <p>Si te surgen dudas, abre el repositorio con Claude Code o Cursor y pregúntale a la IA. Puede leer el código y explicártelo. Por ejemplo: «¿Qué hace este servidor cuando pregunto por mis gastos?».</p>
+  <h2>Ahora, pruébalo con tu IA</h2>
+  <p>Instala este servidor en tu ordenador y conéctalo a Claude Code, Cursor o Claude Desktop. Incluye gastos de ejemplo, así que puedes preguntar desde el primer momento:</p>
+  <ul>
+    <li>«¿En qué gasté más este mes?»</li>
+    <li>«Añade la comida de hoy, 12 €, y dime cuánto llevo en comida este mes.»</li>
+    <li>«Enséñame los gastos de transporte de los últimos dos meses.»</li>
+  </ul>
+  <p><a class="cta" href="https://github.com/didac-garcia/ai-mcp-example#2-instalación-y-compilación">Instalar el servidor <span aria-hidden="true">→</span></a></p>
+  <p>¿Dudas sobre el código? Abre el repositorio con Claude Code o Cursor y pregúntale a la IA.</p>
 </footer>
 
 <script>
