@@ -28,14 +28,23 @@ Las categorías son `food`, `transport`, `leisure`, `home`, `health` y `other`. 
 
 ## 2. Instalación y compilación
 
-Necesitas **Node.js 26 o superior**.
+Necesitas [**Git**](https://git-scm.com/downloads) y [**Node.js 26 o superior**](https://nodejs.org/es/download). Para comprobar si los tienes, abre una terminal (en Windows, **PowerShell**) y ejecuta:
 
 ```powershell
-git clone <url-del-repositorio>
+git --version
+node --version
+```
+
+En la misma terminal, ve a la carpeta donde quieras guardar el proyecto y ejecuta:
+
+```powershell
+git clone https://github.com/didac-garcia/ai-mcp-example.git
 cd ai-mcp-example
 npm install
 npm run build
 ```
+
+Esto descarga el proyecto, instala sus dependencias y lo compila.
 
 Al arrancar por primera vez, el servidor crea `data/expenses.json` con unos 25 gastos de ejemplo de los últimos meses, con fechas relativas al día de hoy. Ese fichero no se versiona.
 
