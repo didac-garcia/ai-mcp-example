@@ -63,6 +63,8 @@ Al arrancar por primera vez, el servidor crea `data/expenses.json` con unos 25 g
 
 El [MCP Inspector](https://github.com/modelcontextprotocol/inspector) es una herramienta de depuración que se conecta al servidor como lo haría una aplicación de IA: muestra las tools tal como las ve el modelo y los mensajes en crudo.
 
+En la terminal, desde la carpeta del proyecto (`ai-mcp-example`), ejecuta:
+
 ```powershell
 npm run inspector
 ```
@@ -79,15 +81,15 @@ Todas las aplicaciones hacen lo mismo: ejecutan `node <repo>\dist\index.js`. Com
 
 ### Claude Code
 
-El repositorio ya incluye [.mcp.json](.mcp.json) con el servidor configurado para este proyecto. Abre Claude Code **desde la raíz del repositorio** (la ruta `dist/index.js` es relativa a esa carpeta) y acepta el servidor cuando te lo pregunte. Compruébalo con `/mcp`.
-
-Es equivalente a ejecutar, desde la raíz del repositorio:
+El repositorio ya incluye [.mcp.json](.mcp.json) con el servidor configurado para este proyecto. En la terminal, **desde la carpeta del proyecto** (`ai-mcp-example`; la ruta `dist/index.js` es relativa a ella), ejecuta:
 
 ```powershell
-claude mcp add --transport stdio --scope project expenses -- node dist/index.js
+claude
 ```
 
-Para tenerlo disponible en todos tus proyectos, usa `--scope user` y una ruta absoluta:
+Acepta el servidor cuando te lo pregunte. Para comprobar que está conectado, escribe `/mcp` dentro de Claude Code.
+
+Para tenerlo disponible en todos tus proyectos, ejecuta esto en la terminal, desde cualquier carpeta. Cambia la ruta por la de tu ordenador:
 
 ```powershell
 claude mcp add --transport stdio --scope user expenses -- node C:\Users\tu-usuario\repos\ai-mcp-example\dist\index.js
@@ -95,7 +97,7 @@ claude mcp add --transport stdio --scope user expenses -- node C:\Users\tu-usuar
 
 ### Cursor
 
-El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${workspaceFolder}` para no depender de dónde esté clonado. Abre la carpeta del repositorio en Cursor y activa el servidor `expenses` en **Settings → MCP**.
+El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${workspaceFolder}` para no depender de dónde esté clonado. Abre la carpeta del proyecto (`ai-mcp-example`) en Cursor y activa el servidor `expenses` en **Settings → MCP**.
 
 ### Claude Desktop
 
