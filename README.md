@@ -84,7 +84,7 @@ Acepta el servidor cuando te lo pregunte. Para comprobar que está conectado, es
 
 ### Cursor (ahora Grok Build)
 
-El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${workspaceFolder}` para no depender de dónde esté clonado.
+El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json) con el servidor configurado para este proyecto.
 
 1. Abre la carpeta del proyecto (`ai-mcp-example`) en la aplicación.
 2. En la barra lateral, entra en **Personalizar > MCPs** (*Customize > MCPs*). Si no ves esa opción, abre **Configuración**, busca «mcp» y pulsa **Abrir MCP**.
