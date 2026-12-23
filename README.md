@@ -48,18 +48,9 @@ Esto descarga el proyecto, instala sus dependencias y lo compila.
 
 Al arrancar por primera vez, el servidor crea `data/expenses.json` con unos 25 gastos de ejemplo de los últimos meses, con fechas relativas al día de hoy. Ese fichero no se versiona.
 
-| Script | Para qué sirve |
-|---|---|
-| `npm run build` | Compila `src/` a `dist/`. Repítelo cada vez que cambie el código: todo lo que arranca el servidor usa `dist/`. |
-| `npm start` | Arranca el servidor a mano, solo para comprobar que no da errores. Muestra un mensaje y se queda esperando; se cierra con `Ctrl+C`. |
-| `npm test` | Ejecuta los tests con Vitest. No tocan `data/expenses.json`. |
-| `npm run typecheck` | Comprueba los tipos sin compilar. |
-| `npm run seed` | **Borra todos los gastos**, también los que hayas añadido tú, y los sustituye por los de ejemplo. Útil para empezar de cero después de una demo. |
-| `npm run inspector` | Abre el servidor en el MCP Inspector. |
-
-**Para usar el servidor con una IA no hace falta `npm start`**: cada aplicación arranca su propio proceso (ver la [sección 4](#4-conectarlo-a-una-aplicación)). Si cambias el código, compila y reconecta el servidor en la aplicación.
-
 ## 3. Probarlo con el Inspector
+
+Este paso es opcional: si solo quieres usar el servidor con tu IA, pasa a la [sección 4](#4-conectarlo-a-una-aplicación).
 
 El [MCP Inspector](https://github.com/modelcontextprotocol/inspector) es una herramienta de depuración que se conecta al servidor como lo haría una aplicación de IA: muestra las tools tal como las ve el modelo y los mensajes en crudo.
 
@@ -91,12 +82,6 @@ claude
 
 Acepta el servidor cuando te lo pregunte. Para comprobar que está conectado, escribe `/mcp` dentro de Claude Code.
 
-Para tenerlo disponible en todos tus proyectos, ejecuta esto en la terminal, desde cualquier carpeta. Cambia la ruta por la de tu ordenador:
-
-```powershell
-claude mcp add --transport stdio --scope user expenses -- node C:\Users\tu-usuario\repos\ai-mcp-example\dist\index.js
-```
-
 ### Cursor (ahora Grok Build)
 
 El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${workspaceFolder}` para no depender de dónde esté clonado.
@@ -107,7 +92,7 @@ El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${works
 
 ### Claude Desktop
 
-Claude Desktop no lee la configuración del proyecto, así que necesita una ruta absoluta. Abre **Settings → Developer → Edit Config**, que abre `%APPDATA%\Claude\claude_desktop_config.json`, y añade:
+Claude Desktop no lee la configuración del proyecto, así que necesita una ruta absoluta. Abre **Settings → Developer → Edit Config**, que te lleva al fichero `%APPDATA%\Claude\claude_desktop_config.json`. Si está vacío, pega esto y cambia la ruta por la de tu ordenador:
 
 ```json
 {
@@ -120,9 +105,14 @@ Claude Desktop no lee la configuración del proyecto, así que necesita una ruta
 }
 ```
 
-En JSON la barra invertida es un carácter especial, así que cada `\` de la ruta se escribe `\\`. Cierra Claude Desktop del todo (también desde el icono de la bandeja del sistema) y vuelve a abrirlo.
+Si el fichero ya tiene contenido, no lo borres:
 
-> **Si usas fnm, nvm-windows u otro gestor de versiones de Node**, puede que Claude Desktop y Cursor no encuentren `node`, porque no arrancan desde tu terminal. En ese caso pon en `command` la ruta absoluta de `node.exe` (también con `\\`).
+- **Si ya existe `mcpServers`**, añade dentro solo la entrada `"expenses": { ... }`.
+- **Si no existe**, añade el bloque `"mcpServers": { ... }` dentro de las llaves exteriores.
+
+En ambos casos, separa con una coma lo que añadas de lo que ya había.
+
+En JSON la barra invertida es un carácter especial, así que cada `\` de la ruta se escribe `\\`. Cierra Claude Desktop del todo (también desde el icono de la bandeja del sistema) y vuelve a abrirlo.
 
 ## 5. Pruébalo con tu IA
 
@@ -141,6 +131,19 @@ Fíjate en que:
 - En la petición 4 primero busca el `id` con `list_expenses`. Además, `delete_expense` está marcada como destructiva (`destructiveHint`), y las aplicaciones pueden usar esa marca para pedir confirmación antes de ejecutarla.
 - En la petición 5, el servidor solo aporta los datos, con `list_expenses`; el PDF lo crea la aplicación con sus propias herramientas, si puede generar ficheros.
 - Los datos cambian de verdad: abre `data/expenses.json` para comprobarlo. Al terminar, puedes volver a los datos de ejemplo con `npm run seed`, pero perderás todos los gastos que hayas registrado.
+
+## Referencia: scripts
+
+| Script | Para qué sirve |
+|---|---|
+| `npm run build` | Compila `src/` a `dist/`. Repítelo cada vez que cambie el código: todo lo que arranca el servidor usa `dist/`. |
+| `npm start` | Arranca el servidor a mano, solo para comprobar que no da errores. Muestra un mensaje y se queda esperando; se cierra con `Ctrl+C`. |
+| `npm test` | Ejecuta los tests con Vitest. No tocan `data/expenses.json`. |
+| `npm run typecheck` | Comprueba los tipos sin compilar. |
+| `npm run seed` | **Borra todos los gastos**, también los que hayas añadido tú, y los sustituye por los de ejemplo. Útil para empezar de cero después de una demo. |
+| `npm run inspector` | Abre el servidor en el MCP Inspector. |
+
+Para usar el servidor con una IA no hace falta `npm start`: cada aplicación arranca su propio proceso. Si cambias el código, compila y reconecta el servidor en la aplicación.
 
 ## Para seguir
 

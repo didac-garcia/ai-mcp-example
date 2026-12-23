@@ -10,5 +10,6 @@ Vamos a añadir `top_expenses`, que devuelve los N gastos más altos de un rango
    - **`inputSchema`**: con zod, con `.describe()` en cada parámetro (por ejemplo, `limit: z.int().min(1).max(20).default(5)`).
    - **`outputSchema`** y **`annotations`** (`readOnlyHint: true`, porque solo lee).
    - **Handler**: lee los gastos con `repository.getAll()`, llama a tu función y devuelve `success({ ... })`, con importes en euros (`toExpenseOutput`).
+   - **Test del servidor**: añade `"top_expenses"` a la lista de tools de [test/server.test.ts](../test/server.test.ts), al final porque va en orden alfabético, y ejecuta `npm test`. Sin ese cambio, el test falla.
 4. **Probar.** `npm run build` y `npm run inspector`: la tool nueva debe aparecer en la lista. Llámala con argumentos válidos y con otros que no lo sean.
 5. **Usarla.** Reinicia la aplicación (o reconecta el servidor desde `/mcp` en Claude Code) y pregunta: «¿Cuáles han sido mis 3 gastos más caros este mes?».
