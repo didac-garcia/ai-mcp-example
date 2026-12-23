@@ -77,9 +77,9 @@ Se abre una página en el navegador. Pulsa **Connect** y, en la pestaña **Tools
 
 ## 4. Conectarlo a una aplicación
 
-Sigue **solo las instrucciones de la aplicación que uses**: [Claude Code](#claude-code), [Cursor](#cursor) o [Claude Desktop](#claude-desktop). No hace falta configurar las tres.
+Sigue **solo las instrucciones de la aplicación que uses**: [Claude Code](#claude-code), [Cursor](#cursor-ahora-grok-build) o [Claude Desktop](#claude-desktop). No hace falta configurar las tres.
 
-Todas las aplicaciones hacen lo mismo: ejecutan `node <repo>\dist\index.js`. Compila (`npm run build`) antes de conectar.
+Todas las aplicaciones hacen lo mismo: ejecutan `node <repo>\dist\index.js`. Compila (`npm run build`) antes de conectar. En todas, el servidor aparece con el nombre `expenses`.
 
 ### Claude Code
 
@@ -97,9 +97,13 @@ Para tenerlo disponible en todos tus proyectos, ejecuta esto en la terminal, des
 claude mcp add --transport stdio --scope user expenses -- node C:\Users\tu-usuario\repos\ai-mcp-example\dist\index.js
 ```
 
-### Cursor
+### Cursor (ahora Grok Build)
 
-El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${workspaceFolder}` para no depender de dónde esté clonado. Abre la carpeta del proyecto (`ai-mcp-example`) en Cursor y activa el servidor `expenses` en **Settings → MCP**.
+El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${workspaceFolder}` para no depender de dónde esté clonado.
+
+1. Abre la carpeta del proyecto (`ai-mcp-example`) en la aplicación.
+2. En la barra lateral, entra en **Personalizar > MCPs** (*Customize > MCPs*). Si no ves esa opción, abre **Configuración**, busca «mcp» y pulsa **Abrir MCP**.
+3. Comprueba que `expenses` está activado; si no, actívalo con su interruptor.
 
 ### Claude Desktop
 
