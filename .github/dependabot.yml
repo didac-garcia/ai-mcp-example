@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # Update both OSV-Scanner workflows in the same pull request
+      osv-scanner:
+        patterns: ["google/osv-scanner-action*"]
