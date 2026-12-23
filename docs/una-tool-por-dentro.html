@@ -17,6 +17,7 @@ h2 { font-size: clamp(28px, 4vw, 40px); }
 p { margin-block: 0 14px; }
 header > p > span, section > p > span { display: block; max-width: 68ch; }
 a { color: var(--sky); }
+a[target=_blank]::after { content: "\a0↗"; content: "\a0↗" / " (se abre en una pestaña nueva)"; }
 .sky { background: var(--sky); color: var(--bg); }
 .sky a { color: inherit; }
 .deep { background: var(--deep); }
@@ -54,6 +55,7 @@ footer ul { margin-block: 0 24px; padding-left: 24px; }
 <body>
 
 <header>
+  <p><a href="index.html"><span aria-hidden="true">←</span> Índice</a></p>
   <h1>Una tool MCP por dentro</h1>
   <p><span>Un servidor MCP se parece a una API: ofrece un conjunto de operaciones, las <b>tools</b>. Pero en una API, un programador lee la documentación y escribe en el código a qué operación llamar. En MCP, <b>el modelo</b> lee la descripción de cada tool y decide cuál usar durante la conversación.</span></p>
   <p><span>Cada tool tiene tres piezas: una <b>descripción</b>, un <b>contrato</b> y una <b>implementación</b>.</span></p>
@@ -86,7 +88,7 @@ footer ul { margin-block: 0 24px; padding-left: 24px; }
     <div>
       <ol class="steps" id="steps"></ol>
       <figure aria-live="polite"><figcaption id="codeTitle"></figcaption><pre id="code"></pre></figure>
-      <p class="more"><a id="source">Ver el código completo</a></p>
+      <p class="more"><a id="source" target="_blank">Ver el código completo</a></p>
     </div>
   </div>
 </header>
@@ -122,7 +124,7 @@ footer ul { margin-block: 0 24px; padding-left: 24px; }
     <li>«Añade la comida de hoy, 12 €, y dime cuánto llevo en comida este mes.»</li>
     <li>«Enséñame los gastos de transporte de los últimos dos meses.»</li>
   </ul>
-  <p><a class="cta" href="https://github.com/didac-garcia/ai-mcp-example#2-instalación-y-compilación">Instalar el servidor <span aria-hidden="true">→</span></a></p>
+  <p><a class="cta" href="https://github.com/didac-garcia/ai-mcp-example#2-instalación-y-compilación" target="_blank">Instalar el servidor</a></p>
   <p>¿Dudas sobre el código? Abre el repositorio con Claude Code o Cursor y pregúntale a la IA.</p>
 </footer>
 

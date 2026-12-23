@@ -21,6 +21,7 @@ p, li { max-width: 68ch; }
 section > p, header > p, footer > p { max-width: 1140px; }
 section > p > span, header > p > span { display: block; max-width: 68ch; }
 a { color: var(--sky); }
+a[target=_blank]::after { content: "\a0↗"; content: "\a0↗" / " (se abre en una pestaña nueva)"; }
 .sky { background: var(--sky); color: var(--bg); }
 .sky a { color: inherit; }
 .deep { background: var(--deep); }
@@ -63,6 +64,7 @@ header .split { align-items: start; }
 <body>
 
 <header>
+  <p><a href="../../index.html"><span aria-hidden="true">←</span> Índice</a></p>
   <h1>MCP conecta la IA con tus datos y herramientas</h1>
   <p><span>Por sí solo, un modelo de IA no puede ver tus gastos, tu calendario ni tus documentos. MCP (<i>Model Context Protocol</i>) es la forma estándar de darle acceso.</span></p>
   <p><span>La <b>aplicación de IA</b> es el programa en el que escribes: Claude Code, Claude Desktop, Cursor… El <b>modelo</b> es la IA que hay detrás y que redacta las respuestas: Claude Opus, Grok…</span></p>
@@ -120,7 +122,7 @@ header .split { align-items: start; }
       <p>La documentación oficial lo compara con el <b>USB-C</b>: un mismo conector para aparatos distintos.</p>
       <p>Sin un estándar, conectar 3 aplicaciones de IA con 4 sistemas puede exigir 12 integraciones a medida. Con MCP, cada sistema necesita un servidor, y sirve para cualquier aplicación compatible.</p>
       <p>Un servidor es un programa que ofrece unas funciones concretas. Puede estar en tu ordenador, como el de este repositorio, o en internet.</p>
-      <p class="source">Fuentes: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">introducción</a> y <a href="https://modelcontextprotocol.io/docs/learn/architecture">arquitectura</a> de MCP.</p>
+      <p class="source">Fuentes: <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank">introducción</a> y <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank">arquitectura</a> de MCP.</p>
     </div>
     <svg viewBox="0 0 400 330" role="img" aria-label="Sin estándar hay 12 conexiones distintas entre 3 aplicaciones y 4 sistemas. Con MCP, todos se conectan a un estándar común.">
       <g id="mesh" stroke="#0a2540" stroke-width="2"></g>
@@ -141,7 +143,7 @@ header .split { align-items: start; }
     <div><h3>Combinar</h3><p>Usar varios servidores en una misma petición: «Mira qué reuniones tengo mañana y créame en Notion una nota para preparar cada una». La IA consulta un servidor y usa el resultado en el otro.</p></div>
   </div>
   <p><span>Las <b>tools</b> son lo más habitual, y es el modelo quien decide cuándo usarlas. Un servidor también puede ofrecer <b>resources</b> (información de consulta que gestiona la aplicación) y <b>prompts</b> (plantillas de instrucciones que eliges tú). El de este repositorio solo ofrece tools.</span></p>
-  <p class="source">Fuentes: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">ejemplos de uso</a> y <a href="https://modelcontextprotocol.io/docs/learn/server-concepts">qué ofrece un servidor</a>.</p>
+  <p class="source">Fuentes: <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank">ejemplos de uso</a> y <a href="https://modelcontextprotocol.io/docs/learn/server-concepts" target="_blank">qué ofrece un servidor</a>.</p>
 </section>
 
 <section class="deep">
@@ -152,7 +154,7 @@ header .split { align-items: start; }
     <div><h3>Tus datos llegan al modelo</h3><p>Lo que devuelve el servidor se envía al modelo, que normalmente funciona en los sistemas de otra empresa, como Anthropic u OpenAI. Antes de conectar datos del trabajo, comprueba que está permitido.</p></div>
     <div><h3>La IA puede equivocarse</h3><p>Con datos reales acierta más, pero puede elegir mal la tool o interpretar mal el resultado. Comprueba lo importante.</p></div>
   </div>
-  <p class="source">Fuente: <a href="https://modelcontextprotocol.io/specification/latest">especificación de MCP</a>, apartado de seguridad y confianza.</p>
+  <p class="source">Fuente: <a href="https://modelcontextprotocol.io/specification/latest" target="_blank">especificación de MCP</a>, apartado de seguridad y confianza.</p>
 </section>
 
 <section>

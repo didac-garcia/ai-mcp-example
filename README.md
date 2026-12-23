@@ -4,10 +4,7 @@ Servidor MCP de ejemplo, escrito en TypeScript, para aprender qué es el **Model
 
 ## 1. Qué es un MCP
 
-> **¿Solo quieres entender la idea?** Empieza por la [web de este proyecto](https://didac-garcia.github.io/ai-mcp-example/), sin instalar nada:
->
-> - [Qué es MCP](https://didac-garcia.github.io/ai-mcp-example/aprende-mcp/lessons/0001-que-es-mcp.html): la idea general, en una lección breve e interactiva.
-> - [Una tool MCP por dentro](https://didac-garcia.github.io/ai-mcp-example/una-tool-por-dentro.html): los detalles técnicos de una tool (descripción, contrato e implementación).
+> **¿Solo quieres entender la idea?** Empieza por la [**web de este proyecto**](https://didac-garcia.github.io/ai-mcp-example/), sin instalar nada. En dos capítulos breves e interactivos explica qué es MCP y cómo es una tool por dentro.
 
 **MCP** es un protocolo estándar que conecta la IA con programas, llamados **servidores**, que le dan acceso a datos y acciones. Cada servidor ofrece unas funciones concretas, las **tools**; las de este sirven para consultar, añadir y borrar tus gastos.
 
@@ -31,14 +28,23 @@ Las categorías son `food`, `transport`, `leisure`, `home`, `health` y `other`. 
 
 ## 2. Instalación y compilación
 
-Necesitas **Node.js 26 o superior**.
+Necesitas [**Git**](https://git-scm.com/downloads) y [**Node.js 26 o superior**](https://nodejs.org/es/download). Para comprobar si los tienes, abre una terminal (en Windows, **PowerShell**) y ejecuta:
 
 ```powershell
-git clone <url-del-repositorio>
+git --version
+node --version
+```
+
+En la misma terminal, ve a la carpeta donde quieras guardar el proyecto y ejecuta:
+
+```powershell
+git clone https://github.com/didac-garcia/ai-mcp-example.git
 cd ai-mcp-example
 npm install
 npm run build
 ```
+
+Esto descarga el proyecto, instala sus dependencias y lo compila.
 
 Al arrancar por primera vez, el servidor crea `data/expenses.json` con unos 25 gastos de ejemplo de los últimos meses, con fechas relativas al día de hoy. Ese fichero no se versiona.
 
@@ -57,6 +63,8 @@ Al arrancar por primera vez, el servidor crea `data/expenses.json` con unos 25 g
 
 El [MCP Inspector](https://github.com/modelcontextprotocol/inspector) es una herramienta de depuración que se conecta al servidor como lo haría una aplicación de IA: muestra las tools tal como las ve el modelo y los mensajes en crudo.
 
+En la terminal, desde la carpeta del proyecto (`ai-mcp-example`), ejecuta:
+
 ```powershell
 npm run inspector
 ```
@@ -69,27 +77,33 @@ Se abre una página en el navegador. Pulsa **Connect** y, en la pestaña **Tools
 
 ## 4. Conectarlo a una aplicación
 
-Todas las aplicaciones hacen lo mismo: ejecutan `node <repo>\dist\index.js`. Compila (`npm run build`) antes de conectar.
+Sigue **solo las instrucciones de la aplicación que uses**: [Claude Code](#claude-code), [Cursor](#cursor-ahora-grok-build) o [Claude Desktop](#claude-desktop). No hace falta configurar las tres.
+
+Todas las aplicaciones hacen lo mismo: ejecutan `node <repo>\dist\index.js`. Compila (`npm run build`) antes de conectar. En todas, el servidor aparece con el nombre `expenses`.
 
 ### Claude Code
 
-El repositorio ya incluye [.mcp.json](.mcp.json) con el servidor configurado para este proyecto. Abre Claude Code **desde la raíz del repositorio** (la ruta `dist/index.js` es relativa a esa carpeta) y acepta el servidor cuando te lo pregunte. Compruébalo con `/mcp`.
-
-Es equivalente a ejecutar, desde la raíz del repositorio:
+El repositorio ya incluye [.mcp.json](.mcp.json) con el servidor configurado para este proyecto. En la terminal, **desde la carpeta del proyecto** (`ai-mcp-example`; la ruta `dist/index.js` es relativa a ella), ejecuta:
 
 ```powershell
-claude mcp add --transport stdio --scope project expenses -- node dist/index.js
+claude
 ```
 
-Para tenerlo disponible en todos tus proyectos, usa `--scope user` y una ruta absoluta:
+Acepta el servidor cuando te lo pregunte. Para comprobar que está conectado, escribe `/mcp` dentro de Claude Code.
+
+Para tenerlo disponible en todos tus proyectos, ejecuta esto en la terminal, desde cualquier carpeta. Cambia la ruta por la de tu ordenador:
 
 ```powershell
 claude mcp add --transport stdio --scope user expenses -- node C:\Users\tu-usuario\repos\ai-mcp-example\dist\index.js
 ```
 
-### Cursor
+### Cursor (ahora Grok Build)
 
-El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${workspaceFolder}` para no depender de dónde esté clonado. Abre la carpeta del repositorio en Cursor y activa el servidor `expenses` en **Settings → MCP**.
+El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${workspaceFolder}` para no depender de dónde esté clonado.
+
+1. Abre la carpeta del proyecto (`ai-mcp-example`) en la aplicación.
+2. En la barra lateral, entra en **Personalizar > MCPs** (*Customize > MCPs*). Si no ves esa opción, abre **Configuración**, busca «mcp» y pulsa **Abrir MCP**.
+3. Comprueba que `expenses` está activado; si no, actívalo con su interruptor.
 
 ### Claude Desktop
 
