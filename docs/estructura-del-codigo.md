@@ -18,6 +18,19 @@ src/
 test/             Tests de dominio, conversión de importes, repositorio y servidor
 ```
 
+## Scripts
+
+| Script | Para qué sirve |
+|---|---|
+| `npm run build` | Compila `src/` a `dist/`. Repítelo cada vez que cambie el código: todo lo que arranca el servidor usa `dist/`. |
+| `npm start` | Arranca el servidor a mano, solo para comprobar que no da errores. Muestra un mensaje y se queda esperando; se cierra con `Ctrl+C`. |
+| `npm test` | Ejecuta los tests con Vitest. No tocan `data/expenses.json`. |
+| `npm run typecheck` | Comprueba los tipos sin compilar. |
+| `npm run seed` | **Borra todos los gastos**, también los que hayas añadido tú, y los sustituye por los de ejemplo. Útil para empezar de cero después de una demo. |
+| `npm run inspector` | Abre el servidor en el MCP Inspector. |
+
+Para usar el servidor con una IA no hace falta `npm start`: cada aplicación arranca su propio proceso. Si cambias el código, compila y reconecta el servidor en la aplicación.
+
 ## Cómo se comunica con la aplicación
 
 La documentación de MCP llama *host* a la aplicación y *cliente* a la parte de ella que habla con cada servidor. La aplicación arranca el servidor y se comunica con él por **stdio** (la entrada y la salida estándar del proceso) con mensajes en formato JSON-RPC.
