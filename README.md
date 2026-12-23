@@ -112,18 +112,20 @@ En JSON la barra invertida es un carácter especial, así que cada `\` de la rut
 
 ## 5. Pruébalo con tu IA
 
-Con el servidor conectado, haz estas preguntas:
+Con el servidor conectado, prueba estas peticiones:
 
 1. «¿En qué gasté más este mes?»
 2. «Añade la comida de hoy, 12 €, y dime cuánto llevo en comida este mes.»
 3. «Enséñame los gastos de transporte de los últimos dos meses.»
 4. «Borra el gasto de la donación.»
+5. «Prepara un PDF con un informe de todos mis gastos. Que tenga aspecto profesional y un único acento de color.»
 
 Fíjate en que:
 
-- La IA elige sola la tool adecuada a partir de su descripción, y en la pregunta 2 encadena dos (`add_expense` y después `summary_by_category`).
+- La IA elige sola la tool adecuada a partir de su descripción, y en la petición 2 encadena dos (`add_expense` y después `summary_by_category`).
 - Traduce lenguaje natural a argumentos: «comida» pasa a `category: "food"`; «los últimos dos meses», a fechas concretas.
-- En la pregunta 4 primero busca el `id` con `list_expenses`. Además, `delete_expense` está marcada como destructiva (`destructiveHint`), y las aplicaciones pueden usar esa marca para pedir confirmación antes de ejecutarla.
+- En la petición 4 primero busca el `id` con `list_expenses`. Además, `delete_expense` está marcada como destructiva (`destructiveHint`), y las aplicaciones pueden usar esa marca para pedir confirmación antes de ejecutarla.
+- En la petición 5, el servidor solo aporta los datos, con `list_expenses`; el PDF lo crea la aplicación con sus propias herramientas, si puede generar ficheros.
 - Los datos cambian de verdad: abre `data/expenses.json` para comprobarlo. Al terminar, puedes volver a los datos de ejemplo con `npm run seed`, pero perderás todos los gastos que hayas registrado.
 
 ## Para seguir
