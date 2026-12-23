@@ -91,12 +91,6 @@ claude
 
 Acepta el servidor cuando te lo pregunte. Para comprobar que está conectado, escribe `/mcp` dentro de Claude Code.
 
-Para tenerlo disponible en todos tus proyectos, ejecuta esto en la terminal, desde cualquier carpeta. Cambia la ruta por la de tu ordenador:
-
-```powershell
-claude mcp add --transport stdio --scope user expenses -- node C:\Users\tu-usuario\repos\ai-mcp-example\dist\index.js
-```
-
 ### Cursor (ahora Grok Build)
 
 El repositorio ya incluye [.cursor/mcp.json](.cursor/mcp.json), que usa `${workspaceFolder}` para no depender de dónde esté clonado.
