@@ -53,6 +53,11 @@ header .split { align-items: start; }
 .quiz .wrong { border-color: var(--pink); text-decoration: line-through; }
 .quiz output { display: block; min-height: 3em; }
 @media (max-width: 680px) { .quiz { grid-template-columns: minmax(0, 1fr); } }
+
+/* Enlace a la página siguiente */
+.next { display: block; padding: clamp(24px, 4vw, 44px); border-radius: 8px; background: var(--sky); color: var(--bg); text-decoration: none; }
+.next:hover { background: #c7e9ff; }
+.next p:last-child { margin: 0; }
 </style>
 </head>
 <body>
@@ -155,12 +160,12 @@ header .split { align-items: start; }
   <div class="quiz" id="quiz"></div>
 </section>
 
-<footer class="sky">
-  <h2>Siguientes pasos</h2>
-  <p>Antes de probarlo, mira <a href="../../una-tool-por-dentro.html">una tool MCP por dentro</a>: los detalles técnicos de una de las tools de este servidor.</p>
-  <p>Después, haz la <a href="https://github.com/didac-garcia/ai-mcp-example#5-demo-antes-y-después-de-conectar-el-mcp">demo del repositorio</a>: las mismas preguntas, sin el servidor y con él.</p>
-  <p>Si tienes dudas, abre este repositorio con Claude Code o Cursor y pregúntale a la IA. Puede leer el código y explicártelo. Por ejemplo: «¿Qué hace este servidor cuando pregunto por mis gastos?».</p>
-  <p class="source">Un matiz de vocabulario: la documentación oficial llama <i>host</i> a la aplicación de IA y <i>cliente</i> a la parte de ella que habla con cada servidor.</p>
+<footer class="deep">
+  <a class="next" href="../../una-tool-por-dentro.html">
+    <p>Siguiente</p>
+    <h2>Una tool MCP por dentro <span aria-hidden="true">→</span></h2>
+    <p>Ya sabes qué papel tiene cada parte. Ahora mira cómo es una tool: qué lee el modelo para elegirla, qué datos acepta y qué código se ejecuta.</p>
+  </a>
 </footer>
 
 <script>
